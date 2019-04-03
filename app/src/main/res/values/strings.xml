@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Siaga Bencana</string>
+    <string name="properties_circle">Properti Lingkaran</string>
+    <string name="jarak">Jarak</string>
+
+    <string name="settings">Settings</string>
+    <string name="no_location_detected">Tidak ada lokasi yang terdeteksi. Pastikan lokasi diaktifkan pada perangkat.</string>
+    <string name="permission_rationale">Izin lokasi diperlukan untuk fungsionalitas inti</string>
+    <string name="permission_denied_explanation">Izin ditolak, tetapi diperlukan untuk fungsionalitas inti.</string>
+    <string name="pattern_solid">Solid</string>
+    <string name="pattern_dotted">Dotted</string>
+    <string name="pattern_dashed">Dashed</string>
+    <string name="pattern_mixed">Mixed</string>
+
+    <string name="no_geocoder_available">No geocoder available</string>
+    <string name="address_found">Alamat tidak ditemukan</string>
+    <string name="no_address_found">GPS Belum di aktifkan</string>
+    <string name="no_location_data_provided">Tidak ada data lokasi yang disediakan</string>
+    <string name="service_not_available">Maaf, layanan tidak tersedia</string>
+    <string name="invalid_lat_long_used">Lintang atau bujur tidak valid yang digunakan</string>
+</resources>
