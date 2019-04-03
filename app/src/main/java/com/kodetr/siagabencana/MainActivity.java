@@ -46,6 +46,7 @@ import com.google.android.gms.tasks.Task;
 import com.kodetr.siagabencana.model.ModelMapLocation;
 import com.kodetr.siagabencana.utils.Constants;
 import com.kodetr.siagabencana.utils.MapWrapperLayout;
+import com.kodetr.siagabencana.utils.PermissionGPS;
 
 public class MainActivity extends AppCompatActivity
         implements OnMarkerClickListener,
@@ -457,6 +458,7 @@ public class MainActivity extends AppCompatActivity
     // Request location permission, to get the location of the device.
     private void requestPermission() {
         ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
+
     }
 
     // Check whether the location permission has been granted or not
@@ -472,5 +474,17 @@ public class MainActivity extends AppCompatActivity
     @Override
     public void onStartTrackingTouch(SeekBar seekBar) {
         // Don't do anything here. Needed as part of OnSeekBarChangeListener implementation.
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        new PermissionGPS(this);
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        new PermissionGPS(this);
     }
 }

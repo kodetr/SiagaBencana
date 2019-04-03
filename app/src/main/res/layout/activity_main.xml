@@ -60,7 +60,7 @@
         android:layout_marginBottom="80dp"
         android:backgroundTint="@android:color/white"
         android:backgroundTintMode="screen"
-        android:src="@drawable/ic_satellite_off"
+        android:src="@drawable/ic_satellite_on"
         app:backgroundTint="@android:color/white" />
 
     <android.support.design.widget.FloatingActionButton
