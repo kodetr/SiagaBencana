@@ -30,7 +30,6 @@ import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.maps.CameraUpdate;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.GoogleMap.OnMapClickListener;
@@ -126,6 +125,8 @@ public class MainActivity extends AppCompatActivity
             @Override
             public void onClick(View view) {
                 getDeviceLocation(true);
+
+
                 // Determine whether a Geocoder is available.
                 if (!Geocoder.isPresent())
                     showSnackbar(R.string.no_geocoder_available, Snackbar.LENGTH_LONG, 0, null);
@@ -154,9 +155,7 @@ public class MainActivity extends AppCompatActivity
 
         radiusBar.setMax(MAX_RADIUS);
         radiusBar.setProgress(100);
-        radiusText =
-
-                findViewById(R.id.radiusText);
+        radiusText = findViewById(R.id.radiusText);
         radiusText.setText(Integer.toString(DEFAULT_RADIUS_METERS) + "m");
 
         locationCallback = new LocationCallback() {
@@ -177,13 +176,9 @@ public class MainActivity extends AppCompatActivity
                     calculateDistance();
                 }
             }
-        }
+        };
 
-        ;
-
-        locationRequest = new
-
-                LocationRequest();
+        locationRequest = new LocationRequest();
         locationRequest.setInterval(UPDATE_INTERVAL);
         locationRequest.setFastestInterval(FASTEST_UPDATE_INTERVAL);
         locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
@@ -199,7 +194,7 @@ public class MainActivity extends AppCompatActivity
         MapWrapperLayout mapWrapper = findViewById(R.id.map_layout);
 
         // Setting an info window adapter to change the both the contents and look of the info window.
-        map.setInfoWindowAdapter(new CustomInfoWindowAdapter(this, mapWrapper, map));
+//        map.setInfoWindowAdapter(new CustomInfoWindowAdapter(this, mapWrapper, map));
 
         // Set listener for map click event.
         map.setOnMapClickListener(this);
@@ -227,8 +222,6 @@ public class MainActivity extends AppCompatActivity
                     .title(modelMapLocation.listMaplocation().get(i).getTitle())
                     .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
                     .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_MAGENTA)));
-
-
         }
 
 

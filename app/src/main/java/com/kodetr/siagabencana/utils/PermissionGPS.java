@@ -24,7 +24,6 @@ import java.util.List;
 public class PermissionGPS {
 
     private Activity activity;
-    protected static final String TAG = "LocationOnOff";
 
     private GoogleApiClient googleApiClient;
     final static int REQUEST_LOCATION = 199;
@@ -64,7 +63,6 @@ public class PermissionGPS {
     }
 
     private void enableLoc() {
-
         if (googleApiClient == null) {
             googleApiClient = new GoogleApiClient.Builder(activity)
                     .addApi(LocationServices.API)
