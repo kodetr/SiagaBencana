@@ -9,8 +9,10 @@ import android.os.Bundle;
 import android.os.ResultReceiver;
 import android.text.TextUtils;
 import android.util.Log;
+import android.widget.Toast;
 
 import com.kodetr.siagabencana.utils.Constants;
+import com.kodetr.siagabencana.utils.Distance;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -110,7 +112,7 @@ public class FetchAddressIntentService extends IntentService {
         // Handle case where no address was found.
         if (addresses == null || addresses.size()  == 0) {
             if (errorMessage.isEmpty()) {
-                errorMessage = getString(R.string.no_address_found);
+//                errorMessage = getString(R.string.no_address_found);
                 Log.e(TAG, errorMessage);
             }
             deliverResultToReceiver(Constants.FAILURE_RESULT, errorMessage);
@@ -127,9 +129,13 @@ public class FetchAddressIntentService extends IntentService {
             // getPostalCode() ("49450", for example)
             // getCountryCode() ("UK", for example)
             // getCountryName() ("United Kingdom", for example)
+
+
             for(int i = 0; i <= address.getMaxAddressLineIndex(); i++) {
                 addressFragments.add(address.getAddressLine(i));
             }
+
+
             Log.i(TAG, getString(R.string.address_found));
             deliverResultToReceiver(Constants.SUCCESS_RESULT,
                     TextUtils.join(System.getProperty("line.separator"), addressFragments));

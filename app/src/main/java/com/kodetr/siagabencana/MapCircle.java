@@ -2,6 +2,7 @@ package com.kodetr.siagabencana;
 
 import android.animation.ValueAnimator;
 import android.graphics.Color;
+import android.location.Location;
 import android.util.Log;
 
 import com.google.android.gms.maps.GoogleMap;
@@ -11,6 +12,7 @@ import com.google.android.gms.maps.model.CircleOptions;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.kodetr.siagabencana.utils.Distance;
 
 class MapCircle {
     private Circle lastUserCircle;
@@ -21,25 +23,42 @@ class MapCircle {
     private Circle circle;
     private GoogleMap map;
     private LatLng latLng;
-    private int fillColor = Color.HSVToColor(40, new float[]{0, 100, 100});
-    private int strokeColor = Color.HSVToColor(45, new float[]{0, 100, 100});
+    private int fillColor = Color.HSVToColor(10, new float[]{0, 100, 100});
+    private int strokeColor = Color.HSVToColor(25, new float[]{0, 100, 100});
 
-    MapCircle(GoogleMap map, LatLng center, double radius) {
+    MapCircle(GoogleMap map, LatLng center, double radius, Location location, Marker marker) {
         this.map = map;
         this.latLng = center;
         circle = map.addCircle(new CircleOptions()
                 .center(center)
                 .radius(radius)
-                .strokeWidth(10)
+                .strokeWidth(5)
                 .strokeColor(strokeColor)
                 .fillColor(fillColor));
+
+        LatLng LangTo = new LatLng(location.getLatitude(), location.getLongitude());
 
         centerMarker = map.addMarker(new MarkerOptions()
                 .position(center)
                 //lokasi gempa
-                .title((radius / 1000) + " km")
-                .snippet("Radius Gempa")
-                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
+                .title("Radius Gempa " + (radius / 1000) + " km")
+                .snippet("Jarak lokasi gempa dengan Anda : " + Distance.kmInDec(center, LangTo) + " km")
+//                .snippet("Jarak lokasi gempa dengan Anda : " + SphericalUtil.computeDistanceBetween(center,LangTo)+" km")
+//               .snippet("Jarak lokasi gempa dengan Anda : " + Distance.distance(
+//                        location.getLatitude(), location.getLongitude(), center.latitude, center.longitude) +" km")
+                .icon(BitmapDescriptorFactory.fromResource(R.drawable.gempa)));
+
+
+        float[] distance = new float[2];
+        Location.distanceBetween(marker.getPosition().latitude, marker.getPosition().longitude,
+                circle.getCenter().latitude, circle.getCenter().longitude, distance);
+
+        if (distance[0] > circle.getRadius()) {
+            System.out.println("TTTTT");
+            marker.setVisible(false);
+        }else{
+            marker.setVisible(true);
+        }
     }
 
 

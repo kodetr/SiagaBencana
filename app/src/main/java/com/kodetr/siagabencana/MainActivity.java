@@ -1,11 +1,13 @@
 package com.kodetr.siagabencana;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.location.Geocoder;
 import android.location.Location;
 import android.os.Bundle;
@@ -44,7 +46,6 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.kodetr.siagabencana.model.ModelMapLocation;
 import com.kodetr.siagabencana.utils.Constants;
-import com.kodetr.siagabencana.utils.MapWrapperLayout;
 import com.kodetr.siagabencana.utils.PermissionGPS;
 
 public class MainActivity extends AppCompatActivity
@@ -56,7 +57,7 @@ public class MainActivity extends AppCompatActivity
     private static final float DEFAULT_ZOOM = 15.5f;
     private static final double RADIUS_OF_EARTH_METERS = 6371009;
 
-    private static final int DEFAULT_RADIUS_METERS = 1000;
+    private static final int DEFAULT_RADIUS_METERS = 1200;
     private static final int MAX_RADIUS = 10000;
 
     // The desired interval for location updates. Inexact. Updates may be more or less frequent.
@@ -100,6 +101,7 @@ public class MainActivity extends AppCompatActivity
 
     private TextView radiusText;
 
+    @SuppressLint("SetTextI18n")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -116,7 +118,7 @@ public class MainActivity extends AppCompatActivity
             }
         };
 
-        locationgps = new Location("");
+        locationgps = new Location("Point A");
 
         radiusBar = findViewById(R.id.radiusSeekBar);
 
@@ -125,7 +127,6 @@ public class MainActivity extends AppCompatActivity
             @Override
             public void onClick(View view) {
                 getDeviceLocation(true);
-
 
                 // Determine whether a Geocoder is available.
                 if (!Geocoder.isPresent())
@@ -191,11 +192,6 @@ public class MainActivity extends AppCompatActivity
     public void onMapReady(GoogleMap gMap) {
         map = gMap;
 
-        MapWrapperLayout mapWrapper = findViewById(R.id.map_layout);
-
-        // Setting an info window adapter to change the both the contents and look of the info window.
-//        map.setInfoWindowAdapter(new CustomInfoWindowAdapter(this, mapWrapper, map));
-
         // Set listener for map click event.
         map.setOnMapClickListener(this);
 
@@ -206,8 +202,6 @@ public class MainActivity extends AppCompatActivity
 
         map.getUiSettings().setMapToolbarEnabled(false);
         map.getUiSettings().setMyLocationButtonEnabled(false);
-
-
         radiusBar.setOnSeekBarChangeListener(this);
 
         ModelMapLocation modelMapLocation = new ModelMapLocation();
@@ -221,58 +215,16 @@ public class MainActivity extends AppCompatActivity
                             modelMapLocation.listMaplocation().get(i).getLongitude()))
                     .title(modelMapLocation.listMaplocation().get(i).getTitle())
                     .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
-                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_MAGENTA)));
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.)));
+
+            mCircle = new MapCircle(map, DEFAULT_LOCATION, DEFAULT_RADIUS_METERS, locationgps, marker);
         }
-
-
-//        List<Marker> markers = new ArrayList<>();
-//        Marker m = map.addMarker(new MarkerOptions().position(new LatLng(-8.711657, 116.069437)));
-//        markers.add(m);
-//
-//
-//        LatLngBounds currentScreen = map.getProjection().getVisibleRegion().latLngBounds;
-//        for (Marker marker : markers) {
-//            if (currentScreen.contains(marker.getPosition())) {
-//                marker.setVisible(true);
-//            } else {
-//                marker.setVisible(false);
-//            }
-//        }
-
-        mCircle = new MapCircle(map, DEFAULT_LOCATION, DEFAULT_RADIUS_METERS);
 
         if (!checkPermission())
             requestPermission();
 
         getDeviceLocation(false);
     }
-
-//    private List<Marker> markers = new ArrayList<>();
-
-
-//    private void drawMap(LatLng latLng, List<LatLng> positions) {
-//        for (LatLng position : positions) {
-//            Marker marker = map.addMarker(
-//                    new MarkerOptions()
-//                            .position(position)
-//                            .visible(false)); // Invisible for now
-//            markers.add(marker);
-//        }
-//
-//        //Draw your circle
-//        Circle circle = map.addCircle(new CircleOptions()
-//                .center(latLng)
-//                .radius(400)
-//                .strokeColor(Color.rgb(0, 136, 255))
-//                .fillColor(Color.argb(20, 0, 136, 255)));
-//
-//        for (Marker marker : markers) {
-//            if (SphericalUtil.computeDistanceBetween(latLng, marker.getPosition()) < 400) {
-//                marker.setVisible(true);
-//            }
-//        }
-//    }
-
 
     @Override
     protected void onResume() {
