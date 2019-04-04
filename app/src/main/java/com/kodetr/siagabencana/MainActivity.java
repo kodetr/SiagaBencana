@@ -7,7 +7,6 @@ import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.BitmapFactory;
-import android.graphics.Color;
 import android.location.Geocoder;
 import android.location.Location;
 import android.os.Bundle;
@@ -42,18 +41,21 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.maps.model.Polyline;
+import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.kodetr.siagabencana.model.ModelMapLocation;
 import com.kodetr.siagabencana.utils.Constants;
 import com.kodetr.siagabencana.utils.PermissionGPS;
+import com.kodetr.siagabencana.utils.directionmap.TaskLoadedCallback;
 
 public class MainActivity extends AppCompatActivity
         implements OnMarkerClickListener,
-        OnMapClickListener, SeekBar.OnSeekBarChangeListener, OnMapReadyCallback {
+        OnMapClickListener, SeekBar.OnSeekBarChangeListener, OnMapReadyCallback, TaskLoadedCallback {
 
     private static final String TAG = MainActivity.class.getSimpleName();
-    private static final LatLng DEFAULT_LOCATION = new LatLng(-8.705847, 116.063431);
+    private static final LatLng DEFAULT_LOCATION = new LatLng(-8.586124, 116.105923);
     private static final float DEFAULT_ZOOM = 15.5f;
     private static final double RADIUS_OF_EARTH_METERS = 6371009;
 
@@ -100,6 +102,8 @@ public class MainActivity extends AppCompatActivity
     private SeekBar radiusBar;
 
     private TextView radiusText;
+
+    private Polyline currentPolyline;
 
     @SuppressLint("SetTextI18n")
     @Override
@@ -215,7 +219,7 @@ public class MainActivity extends AppCompatActivity
                             modelMapLocation.listMaplocation().get(i).getLongitude()))
                     .title(modelMapLocation.listMaplocation().get(i).getTitle())
                     .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
-                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.)));
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
 
             mCircle = new MapCircle(map, DEFAULT_LOCATION, DEFAULT_RADIUS_METERS, locationgps, marker);
         }
@@ -431,5 +435,28 @@ public class MainActivity extends AppCompatActivity
     protected void onRestart() {
         super.onRestart();
         new PermissionGPS(this);
+    }
+
+    private String getUrl(LatLng origin, LatLng dest, String directionMode) {
+        // Origin of route
+        String str_origin = "origin=" + origin.latitude + "," + origin.longitude;
+        // Destination of route
+        String str_dest = "destination=" + dest.latitude + "," + dest.longitude;
+        // Mode
+        String mode = "mode=" + directionMode;
+        // Building the parameters to the web service
+        String parameters = str_origin + "&" + str_dest + "&" + mode;
+        // Output format
+        String output = "json";
+        // Building the url to the web service
+        String url = "https://maps.googleapis.com/maps/api/directions/" + output + "?" + parameters + "&key=" + getString(R.string.google_maps_key);
+        return url;
+    }
+
+    @Override
+    public void onTaskDone(Object... values) {
+        if (currentPolyline != null)
+            currentPolyline.remove();
+        currentPolyline = map.addPolyline((PolylineOptions) values[0]);
     }
 }

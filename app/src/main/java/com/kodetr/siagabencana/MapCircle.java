@@ -43,8 +43,8 @@ class MapCircle {
                 //lokasi gempa
                 .title("Radius Gempa " + (radius / 1000) + " km")
                 .snippet("Jarak lokasi gempa dengan Anda : " + Distance.kmInDec(center, LangTo) + " km")
-//                .snippet("Jarak lokasi gempa dengan Anda : " + SphericalUtil.computeDistanceBetween(center,LangTo)+" km")
-//               .snippet("Jarak lokasi gempa dengan Anda : " + Distance.distance(
+//              .snippet("Jarak lokasi gempa dengan Anda : " + SphericalUtil.computeDistanceBetween(center,LangTo)+" km")
+//              .snippet("Jarak lokasi gempa dengan Anda : " + Distance.distance(
 //                        location.getLatitude(), location.getLongitude(), center.latitude, center.longitude) +" km")
                 .icon(BitmapDescriptorFactory.fromResource(R.drawable.gempa)));
 
