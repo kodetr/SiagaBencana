@@ -12,6 +12,7 @@ import com.google.android.gms.maps.model.CircleOptions;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.kodetr.siagabencana.R;
 import com.kodetr.siagabencana.utils.Distance;
 
 class MapCircle {
@@ -54,7 +55,6 @@ class MapCircle {
                 circle.getCenter().latitude, circle.getCenter().longitude, distance);
 
         if (distance[0] > circle.getRadius()) {
-            System.out.println("TTTTT");
             marker.setVisible(false);
         }else{
             marker.setVisible(true);

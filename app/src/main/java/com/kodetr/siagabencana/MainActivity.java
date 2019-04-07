@@ -4,9 +4,11 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.app.ProgressDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.location.Geocoder;
 import android.location.Location;
 import android.os.Bundle;
@@ -26,6 +28,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.gms.common.api.Status;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationRequest;
@@ -43,16 +46,24 @@ import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.Polyline;
 import com.google.android.gms.maps.model.PolylineOptions;
-import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.android.libraries.places.compat.Place;
+import com.google.android.libraries.places.compat.ui.PlaceAutocompleteFragment;
+import com.google.android.libraries.places.compat.ui.PlaceSelectionListener;
 import com.kodetr.siagabencana.model.ModelMapLocation;
+import com.kodetr.siagabencana.model.direction.DirectionFinder;
+import com.kodetr.siagabencana.model.direction.DirectionFinderListener;
+import com.kodetr.siagabencana.model.direction.Route;
+import com.kodetr.siagabencana.service.FetchAddressIntentService;
 import com.kodetr.siagabencana.utils.Constants;
 import com.kodetr.siagabencana.utils.PermissionGPS;
-import com.kodetr.siagabencana.utils.directionmap.TaskLoadedCallback;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity
-        implements OnMarkerClickListener,
-        OnMapClickListener, SeekBar.OnSeekBarChangeListener, OnMapReadyCallback, TaskLoadedCallback {
+        implements OnMarkerClickListener, OnMapClickListener, SeekBar.OnSeekBarChangeListener,
+        OnMapReadyCallback, DirectionFinderListener {
 
     private static final String TAG = MainActivity.class.getSimpleName();
     private static final LatLng DEFAULT_LOCATION = new LatLng(-8.586124, 116.105923);
@@ -103,7 +114,12 @@ public class MainActivity extends AppCompatActivity
 
     private TextView radiusText;
 
-    private Polyline currentPolyline;
+    private Place place_origin;
+    private List<Marker> originMarkers = new ArrayList<>();
+    private List<Marker> destinationMarker = new ArrayList<>();
+    private List<Polyline> polyLinePaths = new ArrayList<>();
+    private ProgressDialog progressDialog;
+
 
     @SuppressLint("SetTextI18n")
     @Override
@@ -124,39 +140,48 @@ public class MainActivity extends AppCompatActivity
 
         locationgps = new Location("Point A");
 
+        setupAutoCompleteFragment();
+        init();
+
+    }
+
+    @SuppressLint("SetTextI18n")
+    private void init() {
         radiusBar = findViewById(R.id.radiusSeekBar);
-
         FloatingActionButton fblocation = findViewById(R.id.fblocation);
-        fblocation.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                getDeviceLocation(true);
+        fblocation.setOnClickListener(view -> {
 
-                // Determine whether a Geocoder is available.
-                if (!Geocoder.isPresent())
-                    showSnackbar(R.string.no_geocoder_available, Snackbar.LENGTH_LONG, 0, null);
-                else // Geocoder.isPresent()
-                    showAddress();
+            getDeviceLocation(true);
+            // Determine whether a Geocoder is available.
+            if (!Geocoder.isPresent()) {
+                showSnackbar(R.string.no_geocoder_available, Snackbar.LENGTH_LONG, 0, null);
+            } else { // Geocoder.isPresent()
+                showAddress();
+            }
+
+            String origin = String.valueOf(locationgps.getLatitude()) + "," + locationgps.getLongitude();
+            String destination = place_origin.getLatLng().latitude + "," + place_origin.getLatLng().longitude;
+            try {
+                new DirectionFinder(MainActivity.this, origin, destination).execute();
+            } catch (Exception e) {
+                e.printStackTrace();
             }
         });
 
+
         final FloatingActionButton fbsatelit = findViewById(R.id.fbsatelit);
-        fbsatelit.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (map != null) {
-                    int MapType = map.getMapType();
-                    if (MapType == 1) {
-                        fbsatelit.setImageResource(R.drawable.ic_satellite_off);
-                        map.setMapType(GoogleMap.MAP_TYPE_SATELLITE);
-                    } else {
-                        fbsatelit.setImageResource(R.drawable.ic_satellite_on);
-                        map.setMapType(GoogleMap.MAP_TYPE_NORMAL);
-                    }
+        fbsatelit.setOnClickListener(view -> {
+            if (map != null) {
+                int MapType = map.getMapType();
+                if (MapType == 1) {
+                    fbsatelit.setImageResource(R.drawable.ic_satellite_off);
+                    map.setMapType(GoogleMap.MAP_TYPE_SATELLITE);
+                } else {
+                    fbsatelit.setImageResource(R.drawable.ic_satellite_on);
+                    map.setMapType(GoogleMap.MAP_TYPE_NORMAL);
                 }
             }
         });
-
 
         radiusBar.setMax(MAX_RADIUS);
         radiusBar.setProgress(100);
@@ -192,6 +217,26 @@ public class MainActivity extends AppCompatActivity
         mapFragment.getMapAsync(this);
     }
 
+    /**
+     * Sets up the autocomplete fragment to show place details when a place is selected.
+     */
+    private void setupAutoCompleteFragment() {
+        PlaceAutocompleteFragment autocompleteFragment = (PlaceAutocompleteFragment)
+                getFragmentManager().findFragmentById(R.id.place_autocomplete_fragment);
+
+        autocompleteFragment.setOnPlaceSelectedListener(new PlaceSelectionListener() {
+            @Override
+            public void onPlaceSelected(Place place) {
+                place_origin = place;
+            }
+
+            @Override
+            public void onError(Status status) {
+                Log.e("Error", status.getStatusMessage());
+            }
+        });
+    }
+
     @Override
     public void onMapReady(GoogleMap gMap) {
         map = gMap;
@@ -208,21 +253,22 @@ public class MainActivity extends AppCompatActivity
         map.getUiSettings().setMyLocationButtonEnabled(false);
         radiusBar.setOnSeekBarChangeListener(this);
 
-        ModelMapLocation modelMapLocation = new ModelMapLocation();
+//        ModelMapLocation modelMapLocation = new ModelMapLocation();
 
-        for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
-            // TODO : location
-
-            map.getProjection().getVisibleRegion();
-            marker = map.addMarker(new MarkerOptions()
-                    .position(new LatLng(modelMapLocation.listMaplocation().get(i).getLatitude(),
-                            modelMapLocation.listMaplocation().get(i).getLongitude()))
-                    .title(modelMapLocation.listMaplocation().get(i).getTitle())
-                    .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
-                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
-
+//        for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
+//            // TODO : location
+//
+//            map.getProjection().getVisibleRegion();
+//            marker = map.addMarker(new MarkerOptions()
+//                    .position(new LatLng(modelMapLocation.listMaplocation().get(i).getLatitude(),
+//                            modelMapLocation.listMaplocation().get(i).getLongitude()))
+//                    .title(modelMapLocation.listMaplocation().get(i).getTitle())
+//                    .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
+//                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
+//
             mCircle = new MapCircle(map, DEFAULT_LOCATION, DEFAULT_RADIUS_METERS, locationgps, marker);
-        }
+//        }
+
 
         if (!checkPermission())
             requestPermission();
@@ -231,35 +277,55 @@ public class MainActivity extends AppCompatActivity
     }
 
     @Override
-    protected void onResume() {
-        super.onResume();
-
-        if (checkPermission())
-            fusedLocationProvider.requestLocationUpdates(locationRequest, locationCallback, Looper.myLooper());
+    public void onDirectionFinderStart() {
+        progressDialog = ProgressDialog.show(this, "Please wait", "Finding direction", true);
+        if (originMarkers != null) {
+            for (Marker marker : originMarkers) {
+                marker.remove();
+            }
+        }
+        if (destinationMarker != null) {
+            for (Marker marker : destinationMarker) {
+                marker.remove();
+            }
+        }
+        if (polyLinePaths != null) {
+            for (Polyline polylinePath : polyLinePaths) {
+                polylinePath.remove();
+            }
+        }
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
-                                           @NonNull int[] grantResults) {
-        Log.i(TAG, "onRequestPermissionResult");
-        if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
-            if (grantResults.length <= 0)
-                // User interaction was interrupted, the permission request is cancelled and receive empty arrays.
-                Log.i(TAG, "User interaction was cancelled.");
-            else // grantResults.length > 0
-                if (grantResults[0] == PackageManager.PERMISSION_GRANTED)
-                    getDeviceLocation(false);
-                else // grantResults[0] != PackageManager.PERMISSION_GRANTED
-                    // Provide an additional rationale to the user.
-                    showSnackbar(R.string.permission_rationale, Snackbar.LENGTH_INDEFINITE, android.R.string.ok,
-                            new View.OnClickListener() {
-                                @Override
-                                public void onClick(View view) {
-                                    requestPermission();
-                                }
-                            });
+    public void onDirectionFinderSuccess(List<Route> routes) {
+        progressDialog.dismiss();
+        polyLinePaths = new ArrayList<>();
+        originMarkers = new ArrayList<>();
+        destinationMarker = new ArrayList<>();
+
+        for (Route route : routes) {
+            map.moveCamera(CameraUpdateFactory.newLatLngZoom(route.startLocation, 16));
+            ((TextView) findViewById(R.id.tvDistance)).setText(route.distance.text);
+            ((TextView) findViewById(R.id.tvTime)).setText(route.duration.text);
+
+            destinationMarker.add(map.addMarker(new MarkerOptions()
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN))
+                    .title(route.endAddress)
+                    .position(route.endLocation)));
+
+            PolylineOptions polylineOptions = new PolylineOptions()
+                    .geodesic(true)
+                    .color(Color.BLUE)
+                    .width(10);
+
+            for (int i = 0; i < route.points.size(); i++) {
+                polylineOptions.add(route.points.get(i));
+            }
+
+            polyLinePaths.add(map.addPolyline(polylineOptions));
         }
     }
+
 
     // Get the best and most recent location of the device, then positions the map's camera.
     private void getDeviceLocation(final boolean MyLocation) {
@@ -271,17 +337,14 @@ public class MainActivity extends AppCompatActivity
                     map.setMyLocationEnabled(true);
 
                 final Task<Location> locationResult = fusedLocationProvider.getLastLocation();
-                locationResult.addOnCompleteListener(this, new OnCompleteListener<Location>() {
-                    @Override
-                    public void onComplete(@NonNull Task<Location> task) {
-                        if (task.isSuccessful() && task.getResult() != null) {
+                locationResult.addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful() && task.getResult() != null) {
 //                            lastKnownLocation = task.getResult();
-                        } else { // !task.isSuccessful() || task.getResult() == null
-                            Log.w(TAG, "getLastLocation:exception", task.getException());
+                    } else { // !task.isSuccessful() || task.getResult() == null
+                        Log.w(TAG, "getLastLocation:exception", task.getException());
 
-                            // Show no location detected message
-                            showSnackbar(R.string.no_location_detected, Snackbar.LENGTH_LONG, 0, null);
-                        }
+                        // Show no location detected message
+                        showSnackbar(R.string.no_location_detected, Snackbar.LENGTH_LONG, 0, null);
                     }
                 });
             } else // !checkPermission()
@@ -310,11 +373,13 @@ public class MainActivity extends AppCompatActivity
     public boolean onMarkerClick(Marker marker) {
         // The user has re-tapped on the marker which was already showing an info window.
         if (marker.equals(selectedMarker)) {
+
             // The showing info window has already been closed,
             // that's the first thing to happen when any marker is clicked.
             // Return true to indicate user has consumed the event and the default behavior
             // is not expected to occur (which is for the camera to move such that the
             // marker is centered and for the marker's info window to open, if it has one).
+            Toast.makeText(this, "test", Toast.LENGTH_SHORT).show();
             selectedMarker = null;
             return true;
         }
@@ -394,27 +459,6 @@ public class MainActivity extends AppCompatActivity
         startService(intent);
     }
 
-    private void showSnackbar(int textStringId, int length, int actionStringId, View.
-            OnClickListener listener) {
-        Snackbar snackbar = Snackbar.make(findViewById(android.R.id.content), textStringId, length);
-
-        if (listener != null)
-            snackbar.setAction(actionStringId, listener);
-
-        snackbar.show();
-    }
-
-    // Request location permission, to get the location of the device.
-    private void requestPermission() {
-        ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
-
-    }
-
-    // Check whether the location permission has been granted or not
-    private boolean checkPermission() {
-        return ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-    }
-
     @Override
     public void onStopTrackingTouch(SeekBar seekBar) {
         // Don't do anything here. Needed as part of OnSeekBarChangeListener implementation.
@@ -437,26 +481,54 @@ public class MainActivity extends AppCompatActivity
         new PermissionGPS(this);
     }
 
-    private String getUrl(LatLng origin, LatLng dest, String directionMode) {
-        // Origin of route
-        String str_origin = "origin=" + origin.latitude + "," + origin.longitude;
-        // Destination of route
-        String str_dest = "destination=" + dest.latitude + "," + dest.longitude;
-        // Mode
-        String mode = "mode=" + directionMode;
-        // Building the parameters to the web service
-        String parameters = str_origin + "&" + str_dest + "&" + mode;
-        // Output format
-        String output = "json";
-        // Building the url to the web service
-        String url = "https://maps.googleapis.com/maps/api/directions/" + output + "?" + parameters + "&key=" + getString(R.string.google_maps_key);
-        return url;
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (checkPermission())
+            fusedLocationProvider.requestLocationUpdates(locationRequest, locationCallback, Looper.myLooper());
+    }
+
+    private void showSnackbar(int textStringId, int length, int actionStringId, View.OnClickListener listener) {
+        Snackbar snackbar = Snackbar.make(findViewById(android.R.id.content), textStringId, length);
+
+        if (listener != null)
+            snackbar.setAction(actionStringId, listener);
+
+        snackbar.show();
     }
 
     @Override
-    public void onTaskDone(Object... values) {
-        if (currentPolyline != null)
-            currentPolyline.remove();
-        currentPolyline = map.addPolyline((PolylineOptions) values[0]);
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        Log.i(TAG, "onRequestPermissionResult");
+        if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
+            if (grantResults.length <= 0)
+                // User interaction was interrupted, the permission request is cancelled and receive empty arrays.
+                Log.i(TAG, "User interaction was cancelled.");
+            else // grantResults.length > 0
+                if (grantResults[0] == PackageManager.PERMISSION_GRANTED)
+                    getDeviceLocation(false);
+                else // grantResults[0] != PackageManager.PERMISSION_GRANTED
+                    // Provide an additional rationale to the user.
+                    showSnackbar(R.string.permission_rationale, Snackbar.LENGTH_INDEFINITE, android.R.string.ok,
+                            new View.OnClickListener() {
+                                @Override
+                                public void onClick(View view) {
+                                    requestPermission();
+                                }
+                            });
+        }
     }
+
+    // Request location permission, to get the location of the device.
+    private void requestPermission() {
+        ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
+
+    }
+
+    // Check whether the location permission has been granted or not
+    private boolean checkPermission() {
+        return ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
 }

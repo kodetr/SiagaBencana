@@ -1,4 +1,4 @@
-package com.kodetr.siagabencana;
+package com.kodetr.siagabencana.service;
 
 import android.app.IntentService;
 import android.content.Intent;
@@ -9,10 +9,9 @@ import android.os.Bundle;
 import android.os.ResultReceiver;
 import android.text.TextUtils;
 import android.util.Log;
-import android.widget.Toast;
 
+import com.kodetr.siagabencana.R;
 import com.kodetr.siagabencana.utils.Constants;
-import com.kodetr.siagabencana.utils.Distance;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -46,7 +45,7 @@ public class FetchAddressIntentService extends IntentService {
      * result receiver. If unsuccessful, sends an error message instead.
      * Note: {@link ResultReceiver} in * MainActivity is defined to
      * process the content sent from this service.
-     *
+     * <p>
      * This service calls this method from the default worker thread with the intent that started
      * the service. When this method returns, the service automatically stops.
      */
@@ -110,7 +109,7 @@ public class FetchAddressIntentService extends IntentService {
         }
 
         // Handle case where no address was found.
-        if (addresses == null || addresses.size()  == 0) {
+        if (addresses == null || addresses.size() == 0) {
             if (errorMessage.isEmpty()) {
 //                errorMessage = getString(R.string.no_address_found);
                 Log.e(TAG, errorMessage);
@@ -131,7 +130,7 @@ public class FetchAddressIntentService extends IntentService {
             // getCountryName() ("United Kingdom", for example)
 
 
-            for(int i = 0; i <= address.getMaxAddressLineIndex(); i++) {
+            for (int i = 0; i <= address.getMaxAddressLineIndex(); i++) {
                 addressFragments.add(address.getAddressLine(i));
             }
 

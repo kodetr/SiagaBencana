@@ -2,10 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.kodetr.siagabencana">
 
-    <!--<meta-data-->
-        <!--android:name="com.google.android.geo.API_KEY"-->
-        <!--android:value="@string/google_maps_key" />-->
-
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
@@ -36,7 +32,7 @@
         android:exported attribute to "false" stops other apps from starting this
         service, even when using an explicit intent. -->
         <service
-            android:name=".FetchAddressIntentService"
+            android:name=".service.FetchAddressIntentService"
             android:exported="false"/>
 
     </application>
