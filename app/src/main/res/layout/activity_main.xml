@@ -167,6 +167,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:textSize="12dp"
                         android:text="08 Apr 2019"
                         android:textColor="@android:color/white" />
 
@@ -174,6 +175,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:textSize="12dp"
                         android:text="02:45:31 WIB"
                         android:textColor="@android:color/white" />
 
@@ -201,12 +203,14 @@
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="5.3"
+                        android:textSize="12dp"
                         android:textColor="@android:color/white" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:textSize="12dp"
                         android:text="Magnitudo"
                         android:textColor="@android:color/white" />
                 </LinearLayout>
@@ -234,6 +238,7 @@
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="13 Km"
+                        android:textSize="12dp"
                         android:textColor="@android:color/white" />
 
                     <TextView
@@ -241,6 +246,7 @@
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="Kedalaman"
+                        android:textSize="12dp"
                         android:textColor="@android:color/white" />
                 </LinearLayout>
 
@@ -253,7 +259,7 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="130dp"
+                android:layout_height="120dp"
                 android:gravity="center"
                 android:orientation="horizontal">
 
@@ -268,6 +274,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Lokasi Gempa"
+                        android:textSize="11dp"
                         android:textColor="@android:color/white" />
 
                     <LinearLayout
@@ -286,6 +293,7 @@
                             android:layout_height="match_parent"
                             android:layout_marginLeft="10dp"
                             android:gravity="center_vertical"
+                            android:textSize="12dp"
                             android:text="1.03 LU 123.18 BT"
                             android:textColor="@android:color/white" />
 
@@ -306,6 +314,7 @@
                             android:layout_height="match_parent"
                             android:layout_marginLeft="10dp"
                             android:gravity="center_vertical"
+                            android:textSize="12dp"
                             android:text="16 km Barat BaratLaut Boroko-Bolmut-Sulut"
                             android:textColor="@android:color/white" />
 
@@ -331,6 +340,7 @@
                         android:src="@drawable/ic_warning" />
 
                     <TextView
+                        android:textSize="12dp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -341,5 +351,4 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-
 </android.support.design.widget.CoordinatorLayout>
