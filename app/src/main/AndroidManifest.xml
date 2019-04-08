@@ -19,7 +19,8 @@
 
         <activity
             android:name=".MainActivity"
-            android:launchMode="singleTask">
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -32,7 +33,7 @@
         service, even when using an explicit intent. -->
         <service
             android:name=".service.FetchAddressIntentService"
-            android:exported="false"/>
+            android:exported="false" />
 
     </application>
 

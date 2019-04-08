@@ -34,7 +34,6 @@ public class Locationearthquake {
             DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
             DocumentBuilder db = dbf.newDocumentBuilder();
             Document doc = db.parse(new InputSource(url.openStream()));
-//            doc.getDocumentElement().normalize();
 
             NodeList nodeList = doc.getElementsByTagName("gempa");
             for (int i = 0; i < nodeList.getLength(); i++) {
@@ -93,7 +92,7 @@ public class Locationearthquake {
 
                 NodeList Potensi = fstElmnt.getElementsByTagName("Potensi");
                 Element PotensiElement = (Element) Potensi.item(0);
-                this.potensi = String.valueOf(PotensiElement.getChildNodes());
+                this.potensi = String.valueOf(PotensiElement.getTextContent());
 
             }
         } catch (Exception e) {

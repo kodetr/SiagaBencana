@@ -11,7 +11,6 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.location.Geocoder;
 import android.location.Location;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -25,8 +24,6 @@ import android.support.v4.app.NotificationCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -53,6 +50,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.libraries.places.compat.Place;
 import com.google.android.libraries.places.compat.ui.PlaceAutocompleteFragment;
 import com.google.android.libraries.places.compat.ui.PlaceSelectionListener;
+import com.kodetr.siagabencana.fragments.InfoEarthquake;
 import com.kodetr.siagabencana.model.Locationearthquake;
 import com.kodetr.siagabencana.model.ModelMapLocation;
 import com.kodetr.siagabencana.model.direction.DirectionFinder;
@@ -190,6 +188,12 @@ public class MainActivity extends AppCompatActivity
                     map.setMapType(GoogleMap.MAP_TYPE_NORMAL);
                 }
             }
+        });
+
+        FloatingActionButton fbmenu = findViewById(R.id.fbmenu);
+        fbmenu.setOnClickListener(view -> {
+            InfoEarthquake bottomSheetFragment = new InfoEarthquake();
+            bottomSheetFragment.show(getSupportFragmentManager(), bottomSheetFragment.getTag());
         });
 
         radiusBar.setMax(MAX_RADIUS);
