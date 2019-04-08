@@ -131,6 +131,15 @@
                 android:src="@drawable/ic_directions"
                 app:backgroundTint="@color/colorPrimary" />
 
+            <android.support.design.widget.FloatingActionButton
+                android:id="@+id/fbmenu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_margin="15dp"
+                android:backgroundTint="@color/colorPrimary"
+                android:src="@drawable/ic_warning_menu" />
+
         </RelativeLayout>
 
         <View
@@ -167,17 +176,17 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:textSize="12dp"
                         android:text="08 Apr 2019"
-                        android:textColor="@android:color/white" />
+                        android:textColor="@android:color/white"
+                        android:textSize="12dp" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:textSize="12dp"
                         android:text="02:45:31 WIB"
-                        android:textColor="@android:color/white" />
+                        android:textColor="@android:color/white"
+                        android:textSize="12dp" />
 
                 </LinearLayout>
 
@@ -203,16 +212,16 @@
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="5.3"
-                        android:textSize="12dp"
-                        android:textColor="@android:color/white" />
+                        android:textColor="@android:color/white"
+                        android:textSize="12dp" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:textSize="12dp"
                         android:text="Magnitudo"
-                        android:textColor="@android:color/white" />
+                        android:textColor="@android:color/white"
+                        android:textSize="12dp" />
                 </LinearLayout>
 
                 <View
@@ -238,16 +247,16 @@
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="13 Km"
-                        android:textSize="12dp"
-                        android:textColor="@android:color/white" />
+                        android:textColor="@android:color/white"
+                        android:textSize="12dp" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="Kedalaman"
-                        android:textSize="12dp"
-                        android:textColor="@android:color/white" />
+                        android:textColor="@android:color/white"
+                        android:textSize="12dp" />
                 </LinearLayout>
 
             </LinearLayout>
@@ -274,8 +283,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Lokasi Gempa"
-                        android:textSize="11dp"
-                        android:textColor="@android:color/white" />
+                        android:textColor="@android:color/white"
+                        android:textSize="11dp" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -293,9 +302,9 @@
                             android:layout_height="match_parent"
                             android:layout_marginLeft="10dp"
                             android:gravity="center_vertical"
-                            android:textSize="12dp"
                             android:text="1.03 LU 123.18 BT"
-                            android:textColor="@android:color/white" />
+                            android:textColor="@android:color/white"
+                            android:textSize="12dp" />
 
                     </LinearLayout>
 
@@ -314,9 +323,9 @@
                             android:layout_height="match_parent"
                             android:layout_marginLeft="10dp"
                             android:gravity="center_vertical"
-                            android:textSize="12dp"
                             android:text="16 km Barat BaratLaut Boroko-Bolmut-Sulut"
-                            android:textColor="@android:color/white" />
+                            android:textColor="@android:color/white"
+                            android:textSize="12dp" />
 
                     </LinearLayout>
 
@@ -340,12 +349,12 @@
                         android:src="@drawable/ic_warning" />
 
                     <TextView
-                        android:textSize="12dp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="tidak berpotensi \n TSUNAMI"
-                        android:textColor="@android:color/white" />
+                        android:textColor="@android:color/white"
+                        android:textSize="12dp" />
 
                 </LinearLayout>
             </LinearLayout>
