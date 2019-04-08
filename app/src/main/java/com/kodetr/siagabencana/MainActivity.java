@@ -11,6 +11,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.location.Geocoder;
 import android.location.Location;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -24,6 +25,8 @@ import android.support.v4.app.NotificationCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -50,6 +53,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.libraries.places.compat.Place;
 import com.google.android.libraries.places.compat.ui.PlaceAutocompleteFragment;
 import com.google.android.libraries.places.compat.ui.PlaceSelectionListener;
+import com.kodetr.siagabencana.model.Locationearthquake;
 import com.kodetr.siagabencana.model.ModelMapLocation;
 import com.kodetr.siagabencana.model.direction.DirectionFinder;
 import com.kodetr.siagabencana.model.direction.DirectionFinderListener;
@@ -66,8 +70,8 @@ public class MainActivity extends AppCompatActivity
         OnMapReadyCallback, DirectionFinderListener {
 
     private static final String TAG = MainActivity.class.getSimpleName();
-    private static final LatLng DEFAULT_LOCATION = new LatLng(-8.586124, 116.105923);
-    private static final float DEFAULT_ZOOM = 15.5f;
+    private static LatLng DEFAULT_LOCATION = null;
+    private static final float DEFAULT_ZOOM = 10.5f; // 15.5f
     private static final double RADIUS_OF_EARTH_METERS = 6371009;
 
     private static final int DEFAULT_RADIUS_METERS = 1200;
@@ -126,6 +130,10 @@ public class MainActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        Locationearthquake locationearthquake = new Locationearthquake();
+        String[] data = locationearthquake.getCoordinates().split(",");
+
+        DEFAULT_LOCATION = new LatLng(Double.valueOf(data[0]), Double.valueOf(data[1]));
 
         fusedLocationProvider = LocationServices.getFusedLocationProviderClient(this);
         resultReceiver = new ResultReceiver(new Handler()) {
@@ -253,21 +261,21 @@ public class MainActivity extends AppCompatActivity
         map.getUiSettings().setMyLocationButtonEnabled(false);
         radiusBar.setOnSeekBarChangeListener(this);
 
-//        ModelMapLocation modelMapLocation = new ModelMapLocation();
+        ModelMapLocation modelMapLocation = new ModelMapLocation();
 
-//        for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
-//            // TODO : location
-//
-//            map.getProjection().getVisibleRegion();
-//            marker = map.addMarker(new MarkerOptions()
-//                    .position(new LatLng(modelMapLocation.listMaplocation().get(i).getLatitude(),
-//                            modelMapLocation.listMaplocation().get(i).getLongitude()))
-//                    .title(modelMapLocation.listMaplocation().get(i).getTitle())
-//                    .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
-//                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
-//
+        for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
+            // TODO : location
+
+            map.getProjection().getVisibleRegion();
+            marker = map.addMarker(new MarkerOptions()
+                    .position(new LatLng(modelMapLocation.listMaplocation().get(i).getLatitude(),
+                            modelMapLocation.listMaplocation().get(i).getLongitude()))
+                    .title(modelMapLocation.listMaplocation().get(i).getTitle())
+                    .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
+
             mCircle = new MapCircle(map, DEFAULT_LOCATION, DEFAULT_RADIUS_METERS, locationgps, marker);
-//        }
+        }
 
 
         if (!checkPermission())
