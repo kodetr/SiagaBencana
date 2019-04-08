@@ -12,7 +12,6 @@ import com.google.android.gms.maps.model.CircleOptions;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
-import com.kodetr.siagabencana.R;
 import com.kodetr.siagabencana.utils.Distance;
 
 class MapCircle {
@@ -42,11 +41,8 @@ class MapCircle {
         centerMarker = map.addMarker(new MarkerOptions()
                 .position(center)
                 //lokasi gempa
-                .title("Radius Gempa " + (radius / 1000) + " km")
-                .snippet("Jarak lokasi gempa dengan Anda : " + Distance.kmInDec(center, LangTo) + " km")
-//              .snippet("Jarak lokasi gempa dengan Anda : " + SphericalUtil.computeDistanceBetween(center,LangTo)+" km")
-//              .snippet("Jarak lokasi gempa dengan Anda : " + Distance.distance(
-//                        location.getLatitude(), location.getLongitude(), center.latitude, center.longitude) +" km")
+                .title(Distance.kmInDec(center, LangTo) + " km")
+                .snippet("Jarak lokasi gempa dengan Anda")
                 .icon(BitmapDescriptorFactory.fromResource(R.drawable.gempa)));
 
 
@@ -56,7 +52,7 @@ class MapCircle {
 
         if (distance[0] > circle.getRadius()) {
             marker.setVisible(false);
-        }else{
+        } else {
             marker.setVisible(true);
         }
     }

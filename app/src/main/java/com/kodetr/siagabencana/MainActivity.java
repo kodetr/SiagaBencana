@@ -24,7 +24,6 @@ import android.support.v4.app.NotificationCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
-import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -64,16 +63,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity
-        implements OnMarkerClickListener, OnMapClickListener, SeekBar.OnSeekBarChangeListener,
+        implements OnMarkerClickListener, OnMapClickListener,
         OnMapReadyCallback, DirectionFinderListener {
 
     private static final String TAG = MainActivity.class.getSimpleName();
     private static LatLng DEFAULT_LOCATION = null;
-    private static final float DEFAULT_ZOOM = 10.5f; // 15.5f
+    private static final float DEFAULT_ZOOM = 6.5f; // 15.5f
     private static final double RADIUS_OF_EARTH_METERS = 6371009;
 
     private static final int DEFAULT_RADIUS_METERS = 1200;
-    private static final int MAX_RADIUS = 10000;
 
     // The desired interval for location updates. Inexact. Updates may be more or less frequent.
     private static final long UPDATE_INTERVAL = 500;
@@ -111,10 +109,6 @@ public class MainActivity extends AppCompatActivity
     private Marker selectedMarker;
 
     private Marker marker;
-
-    private SeekBar radiusBar;
-
-    private TextView radiusText;
 
     private Place place_origin;
     private List<Marker> originMarkers = new ArrayList<>();
@@ -154,7 +148,6 @@ public class MainActivity extends AppCompatActivity
 
     @SuppressLint("SetTextI18n")
     private void init() {
-        radiusBar = findViewById(R.id.radiusSeekBar);
         FloatingActionButton fblocation = findViewById(R.id.fblocation);
         fblocation.setOnClickListener(view -> {
 
@@ -196,11 +189,6 @@ public class MainActivity extends AppCompatActivity
             bottomSheetFragment.show(getSupportFragmentManager(), bottomSheetFragment.getTag());
         });
 
-        radiusBar.setMax(MAX_RADIUS);
-        radiusBar.setProgress(100);
-        radiusText = findViewById(R.id.radiusText);
-        radiusText.setText(Integer.toString(DEFAULT_RADIUS_METERS) + "m");
-
         locationCallback = new LocationCallback() {
             @Override
             public void onLocationResult(LocationResult locationResult) {
@@ -208,7 +196,7 @@ public class MainActivity extends AppCompatActivity
                     return;
 
                 for (Location locationUpdate : locationResult.getLocations()) {
-                    mCircle.changeCenter();
+//                    mCircle.changeCenter();
                     locationgps = locationUpdate;
 
                     if (gpsFirstOn) {
@@ -264,7 +252,6 @@ public class MainActivity extends AppCompatActivity
 
         map.getUiSettings().setMapToolbarEnabled(false);
         map.getUiSettings().setMyLocationButtonEnabled(false);
-        radiusBar.setOnSeekBarChangeListener(this);
 
         ModelMapLocation modelMapLocation = new ModelMapLocation();
 
@@ -279,8 +266,10 @@ public class MainActivity extends AppCompatActivity
                     .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
                     .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
 
-            mCircle = new MapCircle(map, DEFAULT_LOCATION, DEFAULT_RADIUS_METERS, locationgps, marker);
+//            mCircle = new MapCircle(map, DEFAULT_LOCATION, locationgps, marker);
         }
+
+        new MapCircleEarthquake(map, 50000, DEFAULT_LOCATION, locationgps);
 
 
         if (!checkPermission())
@@ -364,16 +353,6 @@ public class MainActivity extends AppCompatActivity
                 Log.d(TAG, "Current location is null. Permission Denied.");
     }
 
-    @Override
-    public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-        if (progress == MAX_RADIUS)
-            radiusText.setText("600km");
-        else // circleRadBar.getProgress() != MAX_RADIUS
-            radiusText.setText(Integer.toString(progress + 100) + "m");
-
-        calculateDistance();
-        mCircle.changeRadius(radiusBar.getProgress());
-    }
 
     @Override
     public void onMapClick(final LatLng point) {
@@ -414,7 +393,7 @@ public class MainActivity extends AppCompatActivity
                 RADIUS_OF_EARTH_METERS;
 
         double markerDistance = latiMeter * latiMeter + longiMeter * longiMeter;
-        int circleDistance = (radiusBar.getProgress() + 100) * (radiusBar.getProgress() + 100);
+        int circleDistance = (DEFAULT_RADIUS_METERS + 100) * (DEFAULT_RADIUS_METERS + 100);
 
         if (markerDistance <= circleDistance)
             showNotification();
@@ -470,16 +449,6 @@ public class MainActivity extends AppCompatActivity
         (creating a process for it if needed); if it is running then it remains running.
         The service kills itself automatically once all intents are processed. */
         startService(intent);
-    }
-
-    @Override
-    public void onStopTrackingTouch(SeekBar seekBar) {
-        // Don't do anything here. Needed as part of OnSeekBarChangeListener implementation.
-    }
-
-    @Override
-    public void onStartTrackingTouch(SeekBar seekBar) {
-        // Don't do anything here. Needed as part of OnSeekBarChangeListener implementation.
     }
 
     @Override
