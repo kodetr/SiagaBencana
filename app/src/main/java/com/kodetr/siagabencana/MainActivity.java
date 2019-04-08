@@ -123,6 +123,7 @@ public class MainActivity extends AppCompatActivity
     private List<Marker> destinationMarker = new ArrayList<>();
     private List<Polyline> polyLinePaths = new ArrayList<>();
     private ProgressDialog progressDialog;
+    private Locationearthquake locationearthquake;
 
 
     @SuppressLint("SetTextI18n")
@@ -130,7 +131,7 @@ public class MainActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        Locationearthquake locationearthquake = new Locationearthquake();
+        locationearthquake = new Locationearthquake();
         String[] data = locationearthquake.getCoordinates().split(",");
 
         DEFAULT_LOCATION = new LatLng(Double.valueOf(data[0]), Double.valueOf(data[1]));
