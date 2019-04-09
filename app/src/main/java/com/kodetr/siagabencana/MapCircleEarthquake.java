@@ -13,6 +13,9 @@ import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.kodetr.siagabencana.utils.Distance;
 
+/**
+ * Created by kodetr on 01/04/19.
+ */
 class MapCircleEarthquake {
     private Circle lastUserCircle;
     private long pulseDuration = 1000;

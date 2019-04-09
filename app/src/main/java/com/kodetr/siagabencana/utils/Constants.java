@@ -1,7 +1,13 @@
 package com.kodetr.siagabencana.utils;
 
-// Constant values reused in this sample.
+/**
+ * Created by kodetr on 01/04/19.
+ */
 public class Constants {
+    public static final String DIRECTION_URL_API = "https://maps.googleapis.com/maps/api/directions/json?";
+    public static final String NEARBY_URL_API = "https://maps.googleapis.com/maps/api/place/nearbysearch/json?";
+    public static final String BMKG_URL_API = "http://data.bmkg.go.id/autogempa.xml";
+
     private static final String PACKAGE_NAME = "com.kodetr.siagabencana";
 
     public static final String RECEIVER = PACKAGE_NAME + ".RECEIVER";

@@ -1,11 +1,10 @@
 package com.kodetr.siagabencana.utils;
 
-import android.util.Log;
-
 import com.google.android.gms.maps.model.LatLng;
 
-import java.text.DecimalFormat;
-
+/**
+ * Created by kodetr on 01/04/19.
+ */
 public class Distance {
     public static double distance(double lat1, double lon1, double lat2, double lon2) {
         double theta = lon1 - lon2;

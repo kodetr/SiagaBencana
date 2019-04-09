@@ -3,6 +3,9 @@ package com.kodetr.siagabencana.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Created by kodetr on 01/04/19.
+ */
 public class ModelMapLocation {
 
     private String title;

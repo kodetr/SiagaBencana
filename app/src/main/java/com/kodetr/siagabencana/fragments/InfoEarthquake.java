@@ -13,6 +13,9 @@ import android.widget.TextView;
 import com.kodetr.siagabencana.R;
 import com.kodetr.siagabencana.model.Locationearthquake;
 
+/**
+ * Created by kodetr on 01/04/19.
+ */
 public class InfoEarthquake extends BottomSheetDialogFragment {
 
     public InfoEarthquake() {

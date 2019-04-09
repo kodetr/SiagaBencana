@@ -1,5 +1,7 @@
 package com.kodetr.siagabencana.model;
 
+import com.kodetr.siagabencana.utils.Constants;
+
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -11,6 +13,9 @@ import java.net.URL;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 
+/**
+ * Created by kodetr on 01/04/19.
+ */
 public class Locationearthquake {
 
     private String tanggal;
@@ -30,7 +35,7 @@ public class Locationearthquake {
     public Locationearthquake() {
 
         try {
-            URL url = new URL("http://data.bmkg.go.id/autogempa.xml");
+            URL url = new URL(Constants.BMKG_URL_API);
             DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
             DocumentBuilder db = dbf.newDocumentBuilder();
             Document doc = db.parse(new InputSource(url.openStream()));
@@ -152,18 +157,5 @@ public class Locationearthquake {
     public String getPotensi() {
         return potensi;
     }
-
-//    public static void main(String[] args) {
-//        Locationearthquake locationearthquake = new Locationearthquake();
-//
-//        System.out.println(locationearthquake.getTanggal());
-//        System.out.println(locationearthquake.getBujur());
-//        System.out.println(locationearthquake.getCoordinates());
-//        System.out.println(locationearthquake.getJam());
-//        System.out.println(locationearthquake.getKedalaman());
-//        System.out.println(locationearthquake.getLintang());
-//        System.out.println(locationearthquake.getMagnitude());
-//
-//    }
 
 }

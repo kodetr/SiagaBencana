@@ -11,6 +11,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.location.Geocoder;
 import android.location.Location;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -21,6 +22,7 @@ import android.support.design.widget.FloatingActionButton;
 import android.support.design.widget.Snackbar;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.app.NotificationCompat;
+import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
@@ -55,6 +57,7 @@ import com.kodetr.siagabencana.model.ModelMapLocation;
 import com.kodetr.siagabencana.model.direction.DirectionFinder;
 import com.kodetr.siagabencana.model.direction.DirectionFinderListener;
 import com.kodetr.siagabencana.model.direction.Route;
+import com.kodetr.siagabencana.model.nearbyplaces.GetNearbyPlacesData;
 import com.kodetr.siagabencana.service.FetchAddressIntentService;
 import com.kodetr.siagabencana.utils.Constants;
 import com.kodetr.siagabencana.utils.PermissionGPS;
@@ -62,6 +65,9 @@ import com.kodetr.siagabencana.utils.PermissionGPS;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Created by kodetr on 01/04/19.
+ */
 public class MainActivity extends AppCompatActivity
         implements OnMarkerClickListener, OnMapClickListener,
         OnMapReadyCallback, DirectionFinderListener {
@@ -71,7 +77,7 @@ public class MainActivity extends AppCompatActivity
     private static final float DEFAULT_ZOOM = 6.5f; // 15.5f
     private static final double RADIUS_OF_EARTH_METERS = 6371009;
 
-    private static final int DEFAULT_RADIUS_METERS = 1200;
+    private static final int PROXIMITY_RADIUS_METERS = 15000;
 
     // The desired interval for location updates. Inexact. Updates may be more or less frequent.
     private static final long UPDATE_INTERVAL = 500;
@@ -123,6 +129,11 @@ public class MainActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            checkLocationPermission();
+        }
+
         locationearthquake = new Locationearthquake();
         String[] data = locationearthquake.getCoordinates().split(",");
 
@@ -158,9 +169,13 @@ public class MainActivity extends AppCompatActivity
             } else { // Geocoder.isPresent()
                 showAddress();
             }
+//
+//            String origin = String.valueOf(locationgps.getLatitude()) + "," + locationgps.getLongitude();
+//            String destination = place_origin.getLatLng().latitude + "," + place_origin.getLatLng().longitude;
 
-            String origin = String.valueOf(locationgps.getLatitude()) + "," + locationgps.getLongitude();
-            String destination = place_origin.getLatLng().latitude + "," + place_origin.getLatLng().longitude;
+            String origin = "Mataram";
+            String destination = "Lembar";
+
             try {
                 new DirectionFinder(MainActivity.this, origin, destination).execute();
             } catch (Exception e) {
@@ -196,7 +211,7 @@ public class MainActivity extends AppCompatActivity
                     return;
 
                 for (Location locationUpdate : locationResult.getLocations()) {
-//                    mCircle.changeCenter();
+                    mCircle.changeCenter();
                     locationgps = locationUpdate;
 
                     if (gpsFirstOn) {
@@ -229,6 +244,15 @@ public class MainActivity extends AppCompatActivity
             @Override
             public void onPlaceSelected(Place place) {
                 place_origin = place;
+                map.clear();
+                String url = getUrl(locationgps.getLatitude(), locationgps.getLongitude(), String.valueOf(place_origin.getAddress()));
+                Object[] DataTransfer = new Object[2];
+                DataTransfer[0] = map;
+                DataTransfer[1] = url;
+                Log.d("onClick", url);
+                GetNearbyPlacesData getNearbyPlacesData = new GetNearbyPlacesData();
+                getNearbyPlacesData.execute(DataTransfer);
+                Toast.makeText(MainActivity.this, place_origin.getAddress(), Toast.LENGTH_LONG).show();
             }
 
             @Override
@@ -238,9 +262,22 @@ public class MainActivity extends AppCompatActivity
         });
     }
 
+    private String getUrl(double latitude, double longitude, String nearbyPlace) {
+        StringBuilder googlePlacesUrl = new StringBuilder(Constants.NEARBY_URL_API);
+        googlePlacesUrl.append("location=" + latitude + "," + longitude);
+        googlePlacesUrl.append("&radius=" + PROXIMITY_RADIUS_METERS);
+        googlePlacesUrl.append("&type=" + nearbyPlace);
+        googlePlacesUrl.append("&sensor=true");
+        googlePlacesUrl.append("&key=" + getString(R.string.google_maps_key));
+        Log.d("getUrl", googlePlacesUrl.toString());
+        return (googlePlacesUrl.toString());
+    }
+
     @Override
     public void onMapReady(GoogleMap gMap) {
         map = gMap;
+
+        new MapCircleEarthquake(map, 50000, DEFAULT_LOCATION, locationgps);
 
         // Set listener for map click event.
         map.setOnMapClickListener(this);
@@ -257,8 +294,7 @@ public class MainActivity extends AppCompatActivity
 
         for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
             // TODO : location
-
-            map.getProjection().getVisibleRegion();
+//          map.getProjection().getVisibleRegion();
             marker = map.addMarker(new MarkerOptions()
                     .position(new LatLng(modelMapLocation.listMaplocation().get(i).getLatitude(),
                             modelMapLocation.listMaplocation().get(i).getLongitude()))
@@ -266,11 +302,8 @@ public class MainActivity extends AppCompatActivity
                     .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
                     .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
 
-//            mCircle = new MapCircle(map, DEFAULT_LOCATION, locationgps, marker);
+            mCircle = new MapCircle(map, PROXIMITY_RADIUS_METERS, locationgps, marker);
         }
-
-        new MapCircleEarthquake(map, 50000, DEFAULT_LOCATION, locationgps);
-
 
         if (!checkPermission())
             requestPermission();
@@ -393,7 +426,7 @@ public class MainActivity extends AppCompatActivity
                 RADIUS_OF_EARTH_METERS;
 
         double markerDistance = latiMeter * latiMeter + longiMeter * longiMeter;
-        int circleDistance = (DEFAULT_RADIUS_METERS + 100) * (DEFAULT_RADIUS_METERS + 100);
+        int circleDistance = (PROXIMITY_RADIUS_METERS + 100) * (PROXIMITY_RADIUS_METERS + 100);
 
         if (markerDistance <= circleDistance)
             showNotification();
@@ -493,12 +526,7 @@ public class MainActivity extends AppCompatActivity
                 else // grantResults[0] != PackageManager.PERMISSION_GRANTED
                     // Provide an additional rationale to the user.
                     showSnackbar(R.string.permission_rationale, Snackbar.LENGTH_INDEFINITE, android.R.string.ok,
-                            new View.OnClickListener() {
-                                @Override
-                                public void onClick(View view) {
-                                    requestPermission();
-                                }
-                            });
+                            view -> requestPermission());
         }
     }
 
@@ -511,6 +539,40 @@ public class MainActivity extends AppCompatActivity
     // Check whether the location permission has been granted or not
     private boolean checkPermission() {
         return ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+
+    public static final int MY_PERMISSIONS_REQUEST_LOCATION = 99;
+
+    public boolean checkLocationPermission() {
+        if (ContextCompat.checkSelfPermission(this,
+                Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) {
+
+            // Asking user if explanation is needed
+            if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+                    Manifest.permission.ACCESS_FINE_LOCATION)) {
+
+                // Show an explanation to the user *asynchronously* -- don't block
+                // this thread waiting for the user's response! After the user
+                // sees the explanation, try again to request the permission.
+
+                //Prompt the user once explanation has been shown
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                        MY_PERMISSIONS_REQUEST_LOCATION);
+
+
+            } else {
+                // No explanation needed, we can request the permission.
+                ActivityCompat.requestPermissions(this,
+                        new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                        MY_PERMISSIONS_REQUEST_LOCATION);
+            }
+            return false;
+        } else {
+            return true;
+        }
     }
 
 }
