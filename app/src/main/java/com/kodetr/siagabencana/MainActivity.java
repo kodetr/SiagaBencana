@@ -56,6 +56,7 @@ import com.kodetr.siagabencana.fragments.InfoEarthquake;
 import com.kodetr.siagabencana.model.Locationearthquake;
 import com.kodetr.siagabencana.model.ModelMapLocation;
 import com.kodetr.siagabencana.model.ShortLocation;
+import com.kodetr.siagabencana.model.direction.DirectionFinder;
 import com.kodetr.siagabencana.model.direction.DirectionFinderListener;
 import com.kodetr.siagabencana.model.direction.Route;
 import com.kodetr.siagabencana.service.FetchAddressIntentService;
@@ -74,6 +75,7 @@ public class MainActivity extends AppCompatActivity
         OnMapReadyCallback, DirectionFinderListener {
 
     private static final String TAG = MainActivity.class.getSimpleName();
+    private LatLng DEFAULT_LOCATION_NEARBY = new LatLng(-8.711223, 116.074205);
     private static LatLng DEFAULT_LOCATION = null;
     private static final float DEFAULT_ZOOM = 6.5f; // 15.5f
     private static final double RADIUS_OF_EARTH_METERS = 6371009;
@@ -184,15 +186,7 @@ public class MainActivity extends AppCompatActivity
                     System.out.println("HHHHHHH " + listAllLocation.get(i).getDirection() + "- (" + listAllLocation.get(i).getLatlng() + ")");
                 }
 
-//               new DirectionFinder(MainActivity.this, origin, listAllLocation.get(0).getLatlng()).execute();
-
-//                String url = getUrl(locationgps.getLatitude(), locationgps.getLongitude(), "Jl");
-//                Object[] DataTransfer = new Object[2];
-//                DataTransfer[0] = map;
-//                DataTransfer[1] = url;
-//                Log.d("onClick", url);
-//                GetNearbyPlacesData getNearbyPlacesData = new GetNearbyPlacesData();
-//                getNearbyPlacesData.execute(DataTransfer);
+               new DirectionFinder(MainActivity.this, origin, listAllLocation.get(0).getLatlng()).execute();
 
 
 //                new DirectionFinder(MainActivity.this, origin, destination).execute();
@@ -273,17 +267,6 @@ public class MainActivity extends AppCompatActivity
         });
     }
 
-//    private String getUrl(double latitude, double longitude, String nearbyPlace) {
-//        StringBuilder googlePlacesUrl = new StringBuilder(Constants.NEARBY_URL_API);
-//        googlePlacesUrl.append("location=" + latitude + "," + longitude);
-//        googlePlacesUrl.append("&radius=" + PROXIMITY_RADIUS_METERS);
-//        googlePlacesUrl.append("&type=" + nearbyPlace);
-//        googlePlacesUrl.append("&sensor=true");
-//        googlePlacesUrl.append("&key=" + getString(R.string.google_maps_key));
-//        Log.d("getUrl", googlePlacesUrl.toString());
-//        return (googlePlacesUrl.toString());
-//    }
-
     @Override
     public void onMapReady(GoogleMap gMap) {
         map = gMap;
@@ -301,7 +284,6 @@ public class MainActivity extends AppCompatActivity
         map.getUiSettings().setMapToolbarEnabled(false);
         map.getUiSettings().setMyLocationButtonEnabled(false);
 
-        LatLng latLng = new LatLng(-8.609590, 116.148430);
         for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
             // TODO : location
             map.getProjection().getVisibleRegion();
@@ -312,7 +294,7 @@ public class MainActivity extends AppCompatActivity
                     .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
                     .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
 
-            double distance = SphericalUtil.computeDistanceBetween(latLng, marker.getPosition()); // meter
+            double distance = SphericalUtil.computeDistanceBetween(DEFAULT_LOCATION_NEARBY, marker.getPosition()); // meter
             ShortLocation shortLocation = new ShortLocation(
                     distance,
                     String.valueOf(modelMapLocation.listMaplocation().get(i).getLatitude() + "," + modelMapLocation.listMaplocation().get(i).getLongitude())
@@ -359,7 +341,7 @@ public class MainActivity extends AppCompatActivity
         destinationMarker = new ArrayList<>();
 
         for (Route route : routes) {
-            map.moveCamera(CameraUpdateFactory.newLatLngZoom(route.startLocation, 8));
+            map.moveCamera(CameraUpdateFactory.newLatLngZoom(route.startLocation, 12.5f));
             ((TextView) findViewById(R.id.tvDistance)).setText(route.distance.text);
             ((TextView) findViewById(R.id.tvTime)).setText(route.duration.text);
 
@@ -596,3 +578,27 @@ public class MainActivity extends AppCompatActivity
     }
 
 }
+
+
+// TODO : location nearby
+
+//    private String getUrl(double latitude, double longitude, String nearbyPlace) {
+//        StringBuilder googlePlacesUrl = new StringBuilder(Constants.NEARBY_URL_API);
+//        googlePlacesUrl.append("location=" + latitude + "," + longitude);
+//        googlePlacesUrl.append("&radius=" + PROXIMITY_RADIUS_METERS);
+//        googlePlacesUrl.append("&type=" + nearbyPlace);
+//        googlePlacesUrl.append("&sensor=true");
+//        googlePlacesUrl.append("&key=" + getString(R.string.google_maps_key));
+//        Log.d("getUrl", googlePlacesUrl.toString());
+//        return (googlePlacesUrl.toString());
+//    }
+
+
+
+//                String url = getUrl(locationgps.getLatitude(), locationgps.getLongitude(), "Jl");
+//                Object[] DataTransfer = new Object[2];
+//                DataTransfer[0] = map;
+//                DataTransfer[1] = url;
+//                Log.d("onClick", url);
+//                GetNearbyPlacesData getNearbyPlacesData = new GetNearbyPlacesData();
+//                getNearbyPlacesData.execute(DataTransfer);

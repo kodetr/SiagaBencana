@@ -24,15 +24,15 @@ public class ModelMapLocation {
 
     public List<ModelMapLocation> listMaplocation(){
         List<ModelMapLocation>  ms = new ArrayList<>();
-        ms.add(0, new ModelMapLocation("1", "Jl gerung", -8.711657, 116.069437));
-        ms.add(1, new ModelMapLocation("2", "Jl gerung", -8.714075, 116.068408));
-        ms.add(2, new ModelMapLocation("3", "Jl gerung", -8.713269, 116.074628));
-        ms.add(3, new ModelMapLocation("4", "Jl gerung", -8.717893, 116.071325));
-        ms.add(4, new ModelMapLocation("5", "Jl gerung", -8.718465, 116.067552));
-        ms.add(5, new ModelMapLocation("6", "Jl gerung", -8.718126, 116.077676));
-        ms.add(6, new ModelMapLocation("7", "Jl gerung", -8.591895, 116.113816));
-        ms.add(7, new ModelMapLocation("8", "Jl gerung", -8.598345, 116.112443));
-        ms.add(8, new ModelMapLocation("9", "Jl gerung", -8.593592, 116.130974));
+        ms.add(0, new ModelMapLocation("1", "Jl gerung", -8.704237, 116.090313));
+        ms.add(1, new ModelMapLocation("2", "Jl gerung", -8.707843, 116.079075));
+        ms.add(2, new ModelMapLocation("3", "Jl gerung", -8.711300, 116.087909));
+        ms.add(3, new ModelMapLocation("4", "Jl gerung", -8.719423, 116.082483));
+        ms.add(4, new ModelMapLocation("5", "Jl gerung", -8.727674, 116.075297));
+        ms.add(5, new ModelMapLocation("6", "Jl gerung", -8.733061, 116.081002));
+        ms.add(6, new ModelMapLocation("7", "Jl gerung", -8.730834, 116.086858));
+        ms.add(7, new ModelMapLocation("8", "Jl gerung", -8.719275, 116.065939));
+        ms.add(8, new ModelMapLocation("9", "Jl gerung", -8.686551, 116.123711));
         return ms;
     }
 
