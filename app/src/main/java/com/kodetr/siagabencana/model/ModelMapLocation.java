@@ -24,8 +24,8 @@ public class ModelMapLocation {
 
     public List<ModelMapLocation> listMaplocation(){
         List<ModelMapLocation>  ms = new ArrayList<>();
-        ms.add(0, new ModelMapLocation("1", "Jl", -8.711657, 116.069437));
-        ms.add(1, new ModelMapLocation("2", "Jl", -8.714075, 116.068408));
+        ms.add(0, new ModelMapLocation("1", "Jl gerung", -8.711657, 116.069437));
+        ms.add(1, new ModelMapLocation("2", "Jl gerung", -8.714075, 116.068408));
         ms.add(2, new ModelMapLocation("3", "Jl gerung", -8.713269, 116.074628));
         ms.add(3, new ModelMapLocation("4", "Jl gerung", -8.717893, 116.071325));
         ms.add(4, new ModelMapLocation("5", "Jl gerung", -8.718465, 116.067552));

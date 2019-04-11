@@ -19,6 +19,7 @@ import com.kodetr.siagabencana.model.Locationearthquake;
 public class InfoEarthquake extends BottomSheetDialogFragment {
 
     public InfoEarthquake() {
+
     }
 
     @Override

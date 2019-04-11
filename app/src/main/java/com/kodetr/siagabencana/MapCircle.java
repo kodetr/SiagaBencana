@@ -23,12 +23,6 @@ class MapCircle {
 
     MapCircle(GoogleMap map, double radius, Location location, Marker marker) {
         this.latLng = new LatLng(location.getLatitude(), location.getLongitude());
-        circle = map.addCircle(new CircleOptions()
-                .center(latLng)
-                .radius(radius)
-                .strokeWidth(5)
-                .strokeColor(strokeColor)
-                .fillColor(fillColor));
 
         centerMarker = map.addMarker(new MarkerOptions()
                 .position(latLng)
@@ -37,16 +31,22 @@ class MapCircle {
                 .snippet("Lokasi gue")
                 .icon(BitmapDescriptorFactory.fromResource(R.drawable.gempa)));
 
+        circle = map.addCircle(new CircleOptions()
+                .center(latLng)
+                .radius(radius)
+                .strokeWidth(5)
+                .strokeColor(strokeColor)
+                .fillColor(fillColor));
 
-        float[] distance = new float[2];
-        Location.distanceBetween(marker.getPosition().latitude, marker.getPosition().longitude,
-                circle.getCenter().latitude, circle.getCenter().longitude, distance);
-
-        if (distance[0] > circle.getRadius()) {
-            marker.setVisible(false);
-        } else {
-            marker.setVisible(true);
-        }
+//        float[] distance = new float[2];
+//        Location.distanceBetween(-8.560690, 116.112244,
+//                circle.getCenter().latitude, circle.getCenter().longitude, distance);
+//
+//        if (distance[0] > circle.getRadius()) {
+//            marker.setVisible(false);
+//        } else {
+//            marker.setVisible(true);
+//        }
     }
 
 

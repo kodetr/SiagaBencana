@@ -8,6 +8,7 @@ import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.kodetr.siagabencana.model.direction.DirectionFinder;
 
 import java.util.HashMap;
 import java.util.List;
@@ -63,6 +64,10 @@ public class GetNearbyPlacesData extends AsyncTask<Object, String, String> {
             //move map camera
             mMap.moveCamera(CameraUpdateFactory.newLatLng(latLng));
             mMap.animateCamera(CameraUpdateFactory.zoomTo(11));
+
+//          jarak
+
+
         }
     }
 }
