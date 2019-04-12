@@ -2,12 +2,9 @@ package com.kodetr.siagabencana;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.location.Geocoder;
 import android.location.Location;
@@ -16,12 +13,10 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.ResultReceiver;
-import android.provider.Settings;
 import android.support.annotation.NonNull;
 import android.support.design.widget.FloatingActionButton;
 import android.support.design.widget.Snackbar;
 import android.support.v4.app.ActivityCompat;
-import android.support.v4.app.NotificationCompat;
 import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
@@ -70,6 +65,7 @@ import java.util.List;
 /**
  * Created by kodetr on 01/04/19.
  */
+
 public class MainActivity extends AppCompatActivity
         implements OnMarkerClickListener, OnMapClickListener,
         OnMapReadyCallback, DirectionFinderListener {
@@ -80,7 +76,7 @@ public class MainActivity extends AppCompatActivity
     private static final float DEFAULT_ZOOM = 6.5f; // 15.5f
     private static final double RADIUS_OF_EARTH_METERS = 6371009;
 
-    private static final int PROXIMITY_RADIUS_METERS = 500000;
+    private static final int PROXIMITY_RADIUS_METERS = 15000;
 
     // The desired interval for location updates. Inexact. Updates may be more or less frequent.
     private static final long UPDATE_INTERVAL = 500;
@@ -128,7 +124,6 @@ public class MainActivity extends AppCompatActivity
     ArrayList<ShortLocation> listAllLocation = new ArrayList<>();
 
     private ProgressDialog progressDialog;
-    private Locationearthquake locationearthquake;
 
     @SuppressLint("SetTextI18n")
     @Override
@@ -136,14 +131,11 @@ public class MainActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             checkLocationPermission();
         }
 
-        locationearthquake = new Locationearthquake();
-        String[] data = locationearthquake.getCoordinates().split(",");
-
+        String[] data = new Locationearthquake().getCoordinates().split(",");
         DEFAULT_LOCATION = new LatLng(Double.valueOf(data[0]), Double.valueOf(data[1]));
 
         fusedLocationProvider = LocationServices.getFusedLocationProviderClient(this);
@@ -158,38 +150,54 @@ public class MainActivity extends AppCompatActivity
         };
 
         locationgps = new Location("Point A");
+//        locationgps.setLatitude(DEFAULT_LOCATION_NEARBY.latitude);
+//        locationgps.setLongitude(DEFAULT_LOCATION_NEARBY.longitude);
 
         setupAutoCompleteFragment();
         init();
 
     }
 
+
     @SuppressLint("SetTextI18n")
     private void init() {
-
         FloatingActionButton fblocation = findViewById(R.id.fblocation);
         fblocation.setOnClickListener(view -> {
-
-            getDeviceLocation(true);
-            // Determine whether a Geocoder is available.
-            if (!Geocoder.isPresent()) {
-                showSnackbar(R.string.no_geocoder_available, Snackbar.LENGTH_LONG, 0, null);
-            } else { // Geocoder.isPresent()
-                showAddress();
-            }
-
             try {
+
+                LatLng locationnearby = new LatLng(locationgps.getLatitude(), locationgps.getLongitude());
+                for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
+                    // TODO : location
+                    map.getProjection().getVisibleRegion();
+                    marker = map.addMarker(new MarkerOptions()
+                            .position(new LatLng(modelMapLocation.listMaplocation().get(i).getLatitude(),
+                                    modelMapLocation.listMaplocation().get(i).getLongitude()))
+                            .title(modelMapLocation.listMaplocation().get(i).getTitle())
+                            .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
+                            .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
+
+                    double distance = SphericalUtil.computeDistanceBetween(locationnearby, marker.getPosition()); // meter
+                    ShortLocation shortLocation = new ShortLocation(
+                            distance,
+                            String.valueOf(modelMapLocation.listMaplocation().get(i).getLatitude() + "," + modelMapLocation.listMaplocation().get(i).getLongitude())
+                    );
+
+                    listAllLocation.add(shortLocation);
+
+                }
+
+
                 String origin = String.valueOf(locationgps.getLatitude()) + "," + locationgps.getLongitude();
                 Collections.sort(listAllLocation, (c1, c2) -> Double.compare(c1.getDirection(), c2.getDirection()));
 
-                for (int i = 0; i < listAllLocation.size(); i++) {
-                    System.out.println("HHHHHHH " + listAllLocation.get(i).getDirection() + "- (" + listAllLocation.get(i).getLatlng() + ")");
-                }
+//                System.out.println("TTTTT " + locationgps.getLatitude() + "," + locationgps.getLongitude());
+                new DirectionFinder(MainActivity.this, origin, listAllLocation.get(0).getLatlng()).execute();
+//
+//                for (int i = 0; i < listAllLocation.size(); i++) {
+//                    System.out.println("HHHHHHH " + listAllLocation.get(i).getDirection() + "- (" + listAllLocation.get(i).getLatlng() + ")");
+//                }
+//                System.out.println("JJJJJJ " + listAllLocation.get(0).getDirection() + "-" + listAllLocation.get(0).getLatlng());
 
-               new DirectionFinder(MainActivity.this, origin, listAllLocation.get(0).getLatlng()).execute();
-
-
-//                new DirectionFinder(MainActivity.this, origin, destination).execute();
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -199,6 +207,15 @@ public class MainActivity extends AppCompatActivity
         final FloatingActionButton fbsatelit = findViewById(R.id.fbsatelit);
         fbsatelit.setOnClickListener(view -> {
             if (map != null) {
+
+                getDeviceLocation(true);
+                // Determine whether a Geocoder is available.
+                if (!Geocoder.isPresent()) {
+                    showSnackbar(R.string.no_geocoder_available, Snackbar.LENGTH_LONG, 0, null);
+                } else { // Geocoder.isPresent()
+                    showAddress();
+                }
+
                 int MapType = map.getMapType();
                 if (MapType == 1) {
                     fbsatelit.setImageResource(R.drawable.ic_satellite_off);
@@ -211,9 +228,7 @@ public class MainActivity extends AppCompatActivity
         });
 
         FloatingActionButton fbmenu = findViewById(R.id.fbmenu);
-        fbmenu.setOnClickListener(view ->
-
-        {
+        fbmenu.setOnClickListener(view -> {
             InfoEarthquake bottomSheetFragment = new InfoEarthquake();
             bottomSheetFragment.show(getSupportFragmentManager(), bottomSheetFragment.getTag());
         });
@@ -225,15 +240,15 @@ public class MainActivity extends AppCompatActivity
                     return;
 
                 for (Location locationUpdate : locationResult.getLocations()) {
-//                    mCircle.changeCenter();
                     locationgps = locationUpdate;
+                    mCircle.changeCenter(locationUpdate);
 
                     if (gpsFirstOn) {
                         gpsFirstOn = false;
                         getDeviceLocation(true);
                     }
 
-                    calculateDistance();
+//                    calculateDistance();
                 }
             }
         };
@@ -279,11 +294,14 @@ public class MainActivity extends AppCompatActivity
         // Set listener for marker click event.
         map.setOnMarkerClickListener(this);
 
-        map.moveCamera(CameraUpdateFactory.newLatLngZoom(DEFAULT_LOCATION, DEFAULT_ZOOM));
+        map.moveCamera(CameraUpdateFactory.newLatLngZoom(DEFAULT_LOCATION_NEARBY, DEFAULT_ZOOM));
 
         map.getUiSettings().setMapToolbarEnabled(false);
         map.getUiSettings().setMyLocationButtonEnabled(false);
 
+        mCircle = new MapCircle(map, 15000, DEFAULT_LOCATION_NEARBY);
+
+//        LatLng locationnearby = new LatLng(locationgps.getLatitude(),locationgps.getLongitude());
         for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
             // TODO : location
             map.getProjection().getVisibleRegion();
@@ -294,24 +312,24 @@ public class MainActivity extends AppCompatActivity
                     .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
                     .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
 
-            double distance = SphericalUtil.computeDistanceBetween(DEFAULT_LOCATION_NEARBY, marker.getPosition()); // meter
-            ShortLocation shortLocation = new ShortLocation(
-                    distance,
-                    String.valueOf(modelMapLocation.listMaplocation().get(i).getLatitude() + "," + modelMapLocation.listMaplocation().get(i).getLongitude())
-            );
-            listAllLocation.add(shortLocation);
+//            double distance = SphericalUtil.computeDistanceBetween(locationnearby, marker.getPosition()); // meter
+//            ShortLocation shortLocation = new ShortLocation(
+//                    distance,
+//                    String.valueOf(modelMapLocation.listMaplocation().get(i).getLatitude() + "," + modelMapLocation.listMaplocation().get(i).getLongitude())
+//            );
 
-//          double distance = Distance.distance2(locationgps.getLatitude(), locationgps.getLongitude(), marker.getPosition().latitude, marker.getPosition().longitude);
+//            listAllLocation.add(shortLocation);
 
-//          mCircle = new MapCircle(map, 15000, locationgps, marker);
+//        double distance = Distance.distance2(locationgps.getLatitude(), locationgps.getLongitude(), marker.getPosition().latitude, marker.getPosition().longitude);
+
         }
+
 
         if (!checkPermission())
             requestPermission();
 
         getDeviceLocation(false);
     }
-
 
     @Override
     public void onDirectionFinderStart() {
@@ -363,7 +381,6 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
-
     // Get the best and most recent location of the device, then positions the map's camera.
     private void getDeviceLocation(final boolean MyLocation) {
         if (!MyLocation)
@@ -388,7 +405,6 @@ public class MainActivity extends AppCompatActivity
                 Log.d(TAG, "Current location is null. Permission Denied.");
     }
 
-
     @Override
     public void onMapClick(final LatLng point) {
         // Any showing info window closes when the map is clicked.
@@ -406,7 +422,6 @@ public class MainActivity extends AppCompatActivity
             // Return true to indicate user has consumed the event and the default behavior
             // is not expected to occur (which is for the camera to move such that the
             // marker is centered and for the marker's info window to open, if it has one).
-            Toast.makeText(this, "test", Toast.LENGTH_SHORT).show();
             selectedMarker = null;
             return true;
         }
@@ -418,57 +433,57 @@ public class MainActivity extends AppCompatActivity
         return false;
     }
 
-    private void calculateDistance() {
-        double latiAngle = locationgps.getLatitude() - DEFAULT_LOCATION.latitude;
-        double longiAngle = locationgps.getLongitude() - DEFAULT_LOCATION.longitude;
+//    private void calculateDistance() {
+//        double latiAngle = locationgps.getLatitude() - DEFAULT_LOCATION.latitude;
+//        double longiAngle = locationgps.getLongitude() - DEFAULT_LOCATION.longitude;
+//
+//        double latiMeter = Math.toRadians(latiAngle * Math.cos(Math.toRadians(DEFAULT_LOCATION.latitude))) *
+//                RADIUS_OF_EARTH_METERS;
+//        double longiMeter = Math.toRadians(longiAngle * Math.cos(Math.toRadians(DEFAULT_LOCATION.latitude))) *
+//                RADIUS_OF_EARTH_METERS;
+//
+//        double markerDistance = latiMeter * latiMeter + longiMeter * longiMeter;
+////        int circleDistance = (PROXIMITY_RADIUS_METERS + 100) * (PROXIMITY_RADIUS_METERS + 100);
+//        int circleDistance = PROXIMITY_RADIUS_METERS;
+//
+//        if (markerDistance <= circleDistance)
+//            showNotification();
+//    }
 
-        double latiMeter = Math.toRadians(latiAngle * Math.cos(Math.toRadians(DEFAULT_LOCATION.latitude))) *
-                RADIUS_OF_EARTH_METERS;
-        double longiMeter = Math.toRadians(longiAngle * Math.cos(Math.toRadians(DEFAULT_LOCATION.latitude))) *
-                RADIUS_OF_EARTH_METERS;
-
-        double markerDistance = latiMeter * latiMeter + longiMeter * longiMeter;
-//        int circleDistance = (PROXIMITY_RADIUS_METERS + 100) * (PROXIMITY_RADIUS_METERS + 100);
-        int circleDistance = PROXIMITY_RADIUS_METERS;
-
-        if (markerDistance <= circleDistance)
-            showNotification();
-    }
-
-    private void showNotification() {
-        Intent intent = new Intent(this, MainActivity.class);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent, 0);
-
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "channelId");
-
-        builder.setVibrate(new long[]{0, 100, 50, 100});
-
-        builder.setSound(Settings.System.DEFAULT_NOTIFICATION_URI);
-
-        // Set the intent that will fire when the user taps the notification.
-        builder.setContentIntent(pendingIntent);
-
-        // Set the notification to auto-cancel. This means that the notification will disappear
-        // after the user taps it, rather than remaining until it's explicitly dismissed.
-        builder.setAutoCancel(true);
-
-        // Set the icon that will appear in the notification bar.
-        // This icon also appears in the lower right hand corner of the notification itself.
-//        builder.setSmallIcon(R.drawable.ic_notifications_active);
-
-        // Set the large icon, which appears on the left of the notification.
-        builder.setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.ic_notifications_active));
-
-        // Set the text of the notification.
-        builder.setContentTitle("Wow, you're nearby!");
-        builder.setContentText("Go Fun The World");
-        builder.setSubText("Tap to know more about it");
-
-        // Send the notification. This will immediately display the notification icon in the notification bar.
-        NotificationManager notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        if (notificationManager != null)
-            notificationManager.notify(1, builder.build());
-    }
+//    private void showNotification() {
+//        Intent intent = new Intent(this, MainActivity.class);
+//        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent, 0);
+//
+//        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "channelId");
+//
+//        builder.setVibrate(new long[]{0, 100, 50, 100});
+//
+//        builder.setSound(Settings.System.DEFAULT_NOTIFICATION_URI);
+//
+//        // Set the intent that will fire when the user taps the notification.
+//        builder.setContentIntent(pendingIntent);
+//
+//        // Set the notification to auto-cancel. This means that the notification will disappear
+//        // after the user taps it, rather than remaining until it's explicitly dismissed.
+//        builder.setAutoCancel(true);
+//
+//        // Set the icon that will appear in the notification bar.
+//        // This icon also appears in the lower right hand corner of the notification itself.
+////        builder.setSmallIcon(R.drawable.ic_notifications_active);
+//
+//        // Set the large icon, which appears on the left of the notification.
+//        builder.setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.ic_notifications_active));
+//
+//        // Set the text of the notification.
+//        builder.setContentTitle("Wow, you're nearby!");
+//        builder.setContentText("Go Fun The World");
+//        builder.setSubText("Tap to know more about it");
+//
+//        // Send the notification. This will immediately display the notification icon in the notification bar.
+//        NotificationManager notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+//        if (notificationManager != null)
+//            notificationManager.notify(1, builder.build());
+//    }
 
     // Creates an intent, adds location data to it as an extra, and starts the intent service for fetching an address.
     private void showAddress() {
@@ -515,8 +530,7 @@ public class MainActivity extends AppCompatActivity
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
-                                           @NonNull int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         Log.i(TAG, "onRequestPermissionResult");
         if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
             if (grantResults.length <= 0)
@@ -592,7 +606,6 @@ public class MainActivity extends AppCompatActivity
 //        Log.d("getUrl", googlePlacesUrl.toString());
 //        return (googlePlacesUrl.toString());
 //    }
-
 
 
 //                String url = getUrl(locationgps.getLatitude(), locationgps.getLongitude(), "Jl");

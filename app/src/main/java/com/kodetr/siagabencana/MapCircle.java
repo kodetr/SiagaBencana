@@ -17,29 +17,25 @@ import com.google.android.gms.maps.model.MarkerOptions;
 class MapCircle {
     private Marker centerMarker;
     private Circle circle;
-    private LatLng latLng;
-    private int fillColor = Color.HSVToColor(10, new float[]{0, 100, 100});
-    private int strokeColor = Color.HSVToColor(25, new float[]{0, 100, 100});
 
-    MapCircle(GoogleMap map, double radius, Location location, Marker marker) {
-        this.latLng = new LatLng(location.getLatitude(), location.getLongitude());
+    MapCircle(GoogleMap map, double radius, LatLng center) {
 
-        centerMarker = map.addMarker(new MarkerOptions()
-                .position(latLng)
-                //lokasi gempa
-                .title("Info")
-                .snippet("Lokasi gue")
-                .icon(BitmapDescriptorFactory.fromResource(R.drawable.gempa)));
+        int fillColor = Color.HSVToColor(15, new float[]{202, 58, 77});
+        int strokeColor = Color.HSVToColor(20, new float[]{202, 58, 77});
 
         circle = map.addCircle(new CircleOptions()
-                .center(latLng)
+                .center(center)
                 .radius(radius)
                 .strokeWidth(5)
                 .strokeColor(strokeColor)
                 .fillColor(fillColor));
 
+        centerMarker = map.addMarker(new MarkerOptions()
+                .position(center)
+                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+
 //        float[] distance = new float[2];
-//        Location.distanceBetween(-8.560690, 116.112244,
+//        Location.distanceBetween(center.latitude, center.longitude,
 //                circle.getCenter().latitude, circle.getCenter().longitude, distance);
 //
 //        if (distance[0] > circle.getRadius()) {
@@ -49,12 +45,10 @@ class MapCircle {
 //        }
     }
 
-
-    void changeCenter() {
-        if(circle != null) {
-            circle.setCenter(latLng);
-            centerMarker.setPosition(latLng);
-        }
+    void changeCenter(Location location) {
+        LatLng latLng = new LatLng(location.getLatitude(), location.getLongitude());
+        circle.setCenter(latLng);
+        centerMarker.setPosition(latLng);
     }
 }
 
