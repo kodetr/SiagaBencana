@@ -196,7 +196,6 @@ public class MainActivity extends AppCompatActivity
                     );
 
                     listAllLocation.add(shortLocation);
-
                 }
 
                 String origin = String.valueOf(locationgps.getLatitude()) + "," + locationgps.getLongitude();
