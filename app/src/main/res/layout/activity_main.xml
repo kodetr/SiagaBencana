@@ -14,7 +14,8 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:layout_weight="1">
 
             <fragment
                 android:id="@+id/map"
@@ -25,9 +26,9 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="25dp"
                 android:layout_marginTop="5dp"
                 android:gravity="center"
-                android:layout_marginLeft="25dp"
                 android:orientation="horizontal"
                 android:padding="5dp">
 
@@ -98,7 +99,7 @@
                 app:backgroundTint="@color/colorPrimary" />
 
             <android.support.design.widget.FloatingActionButton
-                android:id="@+id/fbmenu"
+                android:id="@+id/fbgps"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentRight="true"
@@ -110,10 +111,11 @@
                 android:layout_marginBottom="145dp"
                 android:backgroundTint="@color/colorPrimary"
                 android:backgroundTintMode="screen"
-                android:src="@drawable/ic_warning_menu"
+                android:src="@drawable/ic_my_gps"
                 app:backgroundTint="@android:color/white" />
 
-
         </RelativeLayout>
+
+        <include layout="@layout/include_infoearhquack" />
     </LinearLayout>
 </android.support.design.widget.CoordinatorLayout>

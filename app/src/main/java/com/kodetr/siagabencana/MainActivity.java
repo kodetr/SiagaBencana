@@ -122,6 +122,7 @@ public class MainActivity extends AppCompatActivity
     ArrayList<ShortLocation> listAllLocation = new ArrayList<>();
 
     private ProgressDialog progressDialog;
+    private Locationearthquake ml;
 
     @SuppressLint("SetTextI18n")
     @Override
@@ -134,7 +135,8 @@ public class MainActivity extends AppCompatActivity
         }
 
         if (Connections.checkConnection(this)) {
-            String[] data = new Locationearthquake().getCoordinates().split(",");
+            ml = new Locationearthquake();
+            String[] data = ml.getCoordinates().split(",");
             DEFAULT_LOCATION = new LatLng(Double.valueOf(data[0]), Double.valueOf(data[1]));
         } else {
             Toast.makeText(this, "Kesalahan jaringan periksa koneksi anda", Toast.LENGTH_SHORT).show();
@@ -161,6 +163,17 @@ public class MainActivity extends AppCompatActivity
 
     @SuppressLint("SetTextI18n")
     private void init() {
+
+        String[] tgl = ml.getTanggal().split("-");
+        ((TextView) findViewById(R.id.tvTanggal)).setText(tgl[0] + " " + tgl[1] + " " + tgl[2]);
+        ((TextView) findViewById(R.id.tvJam)).setText(ml.getJam());
+        String[] magnitudo = ml.getMagnitude().split(" ");
+        ((TextView) findViewById(R.id.tvMagnitudo)).setText(magnitudo[0]);
+        ((TextView) findViewById(R.id.tvKedalaman)).setText(ml.getKedalaman());
+        ((TextView) findViewById(R.id.tvLintangBujur)).setText(ml.getLintang() + " " + ml.getBujur());
+        ((TextView) findViewById(R.id.tvWilayah1)).setText(ml.getWilayah1());
+        ((TextView) findViewById(R.id.tvPotensi)).setText(ml.getPotensi());
+
         FloatingActionButton fblocation = findViewById(R.id.fblocation);
         fblocation.setOnClickListener(view -> {
             try {
@@ -226,10 +239,12 @@ public class MainActivity extends AppCompatActivity
             }
         });
 
-        FloatingActionButton fbmenu = findViewById(R.id.fbmenu);
+        FloatingActionButton fbmenu = findViewById(R.id.fbgps);
         fbmenu.setOnClickListener(view -> {
-            InfoEarthquake bottomSheetFragment = new InfoEarthquake();
-            bottomSheetFragment.show(getSupportFragmentManager(), bottomSheetFragment.getTag());
+//            InfoEarthquake bottomSheetFragment = new InfoEarthquake();
+//            bottomSheetFragment.show(getSupportFragmentManager(), bottomSheetFragment.getTag());
+
+
         });
 
         locationCallback = new LocationCallback() {
