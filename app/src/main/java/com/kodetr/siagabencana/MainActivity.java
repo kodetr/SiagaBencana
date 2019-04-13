@@ -24,7 +24,6 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.android.gms.common.api.Status;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationRequest;
@@ -44,8 +43,6 @@ import com.google.android.gms.maps.model.Polyline;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.Task;
 import com.google.android.libraries.places.compat.Place;
-import com.google.android.libraries.places.compat.ui.PlaceAutocompleteFragment;
-import com.google.android.libraries.places.compat.ui.PlaceSelectionListener;
 import com.google.maps.android.SphericalUtil;
 import com.kodetr.siagabencana.fragments.InfoEarthquake;
 import com.kodetr.siagabencana.model.Locationearthquake;
@@ -55,6 +52,7 @@ import com.kodetr.siagabencana.model.direction.DirectionFinder;
 import com.kodetr.siagabencana.model.direction.DirectionFinderListener;
 import com.kodetr.siagabencana.model.direction.Route;
 import com.kodetr.siagabencana.service.FetchAddressIntentService;
+import com.kodetr.siagabencana.utils.Connections;
 import com.kodetr.siagabencana.utils.Constants;
 import com.kodetr.siagabencana.utils.PermissionGPS;
 
@@ -72,8 +70,8 @@ public class MainActivity extends AppCompatActivity
 
     private static final String TAG = MainActivity.class.getSimpleName();
     private LatLng DEFAULT_LOCATION_NEARBY = new LatLng(-8.711223, 116.074205);
-    private static LatLng DEFAULT_LOCATION = null;
-    private static final float DEFAULT_ZOOM = 6.5f; // 15.5f
+    private static LatLng DEFAULT_LOCATION = new LatLng(-8.560690, 116.112244);
+    private static final float DEFAULT_ZOOM = 4.5f; // 15.5f
     private static final double RADIUS_OF_EARTH_METERS = 6371009;
 
     private static final int PROXIMITY_RADIUS_METERS = 15000;
@@ -135,8 +133,12 @@ public class MainActivity extends AppCompatActivity
             checkLocationPermission();
         }
 
-        String[] data = new Locationearthquake().getCoordinates().split(",");
-        DEFAULT_LOCATION = new LatLng(Double.valueOf(data[0]), Double.valueOf(data[1]));
+        if (Connections.checkConnection(this)) {
+            String[] data = new Locationearthquake().getCoordinates().split(",");
+            DEFAULT_LOCATION = new LatLng(Double.valueOf(data[0]), Double.valueOf(data[1]));
+        } else {
+            Toast.makeText(this, "Kesalahan jaringan periksa koneksi anda", Toast.LENGTH_SHORT).show();
+        }
 
         fusedLocationProvider = LocationServices.getFusedLocationProviderClient(this);
         resultReceiver = new ResultReceiver(new Handler()) {
@@ -150,10 +152,8 @@ public class MainActivity extends AppCompatActivity
         };
 
         locationgps = new Location("Point A");
-//        locationgps.setLatitude(DEFAULT_LOCATION_NEARBY.latitude);
-//        locationgps.setLongitude(DEFAULT_LOCATION_NEARBY.longitude);
 
-        setupAutoCompleteFragment();
+//        setupAutoCompleteFragment();
         init();
 
     }
@@ -185,7 +185,6 @@ public class MainActivity extends AppCompatActivity
                     listAllLocation.add(shortLocation);
 
                 }
-
 
                 String origin = String.valueOf(locationgps.getLatitude()) + "," + locationgps.getLongitude();
                 Collections.sort(listAllLocation, (c1, c2) -> Double.compare(c1.getDirection(), c2.getDirection()));
@@ -265,23 +264,22 @@ public class MainActivity extends AppCompatActivity
     /**
      * Sets up the autocomplete fragment to show place details when a place is selected.
      */
-    private void setupAutoCompleteFragment() {
-        PlaceAutocompleteFragment autocompleteFragment = (PlaceAutocompleteFragment)
-                getFragmentManager().findFragmentById(R.id.place_autocomplete_fragment);
-
-        autocompleteFragment.setOnPlaceSelectedListener(new PlaceSelectionListener() {
-            @Override
-            public void onPlaceSelected(Place place) {
-                place_origin = place;
-            }
-
-            @Override
-            public void onError(Status status) {
-                Log.e("Error", status.getStatusMessage());
-            }
-        });
-    }
-
+//    private void setupAutoCompleteFragment() {
+//        PlaceAutocompleteFragment autocompleteFragment = (PlaceAutocompleteFragment)
+//                getFragmentManager().findFragmentById(R.id.place_autocomplete_fragment);
+//
+//        autocompleteFragment.setOnPlaceSelectedListener(new PlaceSelectionListener() {
+//            @Override
+//            public void onPlaceSelected(Place place) {
+//                place_origin = place;
+//            }
+//
+//            @Override
+//            public void onError(Status status) {
+//                Log.e("Error", status.getStatusMessage());
+//            }
+//        });
+//    }
     @Override
     public void onMapReady(GoogleMap gMap) {
         map = gMap;
@@ -299,7 +297,7 @@ public class MainActivity extends AppCompatActivity
         map.getUiSettings().setMapToolbarEnabled(false);
         map.getUiSettings().setMyLocationButtonEnabled(false);
 
-        mCircle = new MapCircle(map, 15000, DEFAULT_LOCATION_NEARBY);
+        mCircle = new MapCircle(map, PROXIMITY_RADIUS_METERS, DEFAULT_LOCATION_NEARBY);
 
 //        LatLng locationnearby = new LatLng(locationgps.getLatitude(),locationgps.getLongitude());
         for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
@@ -505,13 +503,17 @@ public class MainActivity extends AppCompatActivity
     @Override
     protected void onStart() {
         super.onStart();
-        new PermissionGPS(this);
+        if (Connections.checkConnection(this)) {
+            new PermissionGPS(this);
+        }
     }
 
     @Override
     protected void onRestart() {
         super.onRestart();
-        new PermissionGPS(this);
+        if (Connections.checkConnection(this)) {
+            new PermissionGPS(this);
+        }
     }
 
     @Override

@@ -23,7 +23,7 @@
         <ImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:src="@drawable/ic_distance" />
+            android:src="@drawable/distance" />
 
         <TextView
             android:id="@+id/tvDistance"
@@ -45,7 +45,7 @@
         <ImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:src="@drawable/ic_clock" />
+            android:src="@drawable/time" />
 
         <TextView
             android:layout_width="match_parent"

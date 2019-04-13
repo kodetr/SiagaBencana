@@ -32,6 +32,7 @@ public class Locationearthquake {
     private String wilayah5;
     private String potensi;
 
+
     public Locationearthquake() {
 
         try {
@@ -41,6 +42,8 @@ public class Locationearthquake {
             Document doc = db.parse(new InputSource(url.openStream()));
 
             NodeList nodeList = doc.getElementsByTagName("gempa");
+
+
             for (int i = 0; i < nodeList.getLength(); i++) {
                 Node node = nodeList.item(i);
                 Element fstElmnt = (Element) node;
@@ -158,4 +161,9 @@ public class Locationearthquake {
         return potensi;
     }
 
+
+//    public static void main(String[] args) {
+//        Locationearthquake locationearthquake = new Locationearthquake();
+//
+//    }
 }
