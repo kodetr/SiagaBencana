@@ -44,7 +44,6 @@ import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.Task;
 import com.google.android.libraries.places.compat.Place;
 import com.google.maps.android.SphericalUtil;
-import com.kodetr.siagabencana.fragments.InfoEarthquake;
 import com.kodetr.siagabencana.model.Locationearthquake;
 import com.kodetr.siagabencana.model.ModelMapLocation;
 import com.kodetr.siagabencana.model.ShortLocation;
@@ -138,8 +137,11 @@ public class MainActivity extends AppCompatActivity
             ml = new Locationearthquake();
             String[] data = ml.getCoordinates().split(",");
             DEFAULT_LOCATION = new LatLng(Double.valueOf(data[0]), Double.valueOf(data[1]));
+
+            init();
         } else {
             Toast.makeText(this, "Kesalahan jaringan periksa koneksi anda", Toast.LENGTH_SHORT).show();
+            finish();
         }
 
         fusedLocationProvider = LocationServices.getFusedLocationProviderClient(this);
@@ -156,7 +158,7 @@ public class MainActivity extends AppCompatActivity
         locationgps = new Location("Point A");
 
 //        setupAutoCompleteFragment();
-        init();
+
 
     }
 
@@ -218,15 +220,6 @@ public class MainActivity extends AppCompatActivity
         final FloatingActionButton fbsatelit = findViewById(R.id.fbsatelit);
         fbsatelit.setOnClickListener(view -> {
             if (map != null) {
-
-                getDeviceLocation(true);
-                // Determine whether a Geocoder is available.
-                if (!Geocoder.isPresent()) {
-                    showSnackbar(R.string.no_geocoder_available, Snackbar.LENGTH_LONG, 0, null);
-                } else { // Geocoder.isPresent()
-                    showAddress();
-                }
-
                 int MapType = map.getMapType();
                 if (MapType == 1) {
                     fbsatelit.setImageResource(R.drawable.ic_satellite_off);
@@ -243,7 +236,13 @@ public class MainActivity extends AppCompatActivity
 //            InfoEarthquake bottomSheetFragment = new InfoEarthquake();
 //            bottomSheetFragment.show(getSupportFragmentManager(), bottomSheetFragment.getTag());
 
-
+            getDeviceLocation(true);
+            // Determine whether a Geocoder is available.
+            if (!Geocoder.isPresent()) {
+                showSnackbar(R.string.no_geocoder_available, Snackbar.LENGTH_LONG, 0, null);
+            } else { // Geocoder.isPresent()
+                showAddress();
+            }
         });
 
         locationCallback = new LocationCallback() {
@@ -311,9 +310,6 @@ public class MainActivity extends AppCompatActivity
         map.getUiSettings().setMapToolbarEnabled(false);
         map.getUiSettings().setMyLocationButtonEnabled(false);
 
-        mCircle = new MapCircle(map, PROXIMITY_RADIUS_METERS, DEFAULT_LOCATION_NEARBY);
-
-//        LatLng locationnearby = new LatLng(locationgps.getLatitude(),locationgps.getLongitude());
         for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
             // TODO : location
             map.getProjection().getVisibleRegion();
@@ -323,19 +319,9 @@ public class MainActivity extends AppCompatActivity
                     .title(modelMapLocation.listMaplocation().get(i).getAddress())
 //                    .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
                     .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
-
-//            double distance = SphericalUtil.computeDistanceBetween(locationnearby, marker.getPosition()); // meter
-//            ShortLocation shortLocation = new ShortLocation(
-//                    distance,
-//                    String.valueOf(modelMapLocation.listMaplocation().get(i).getLatitude() + "," + modelMapLocation.listMaplocation().get(i).getLongitude())
-//            );
-
-//            listAllLocation.add(shortLocation);
-
-//        double distance = Distance.distance2(locationgps.getLatitude(), locationgps.getLongitude(), marker.getPosition().latitude, marker.getPosition().longitude);
-
         }
 
+        mCircle = new MapCircle(map, PROXIMITY_RADIUS_METERS, DEFAULT_LOCATION_NEARBY, marker);
 
         if (!checkPermission())
             requestPermission();
@@ -533,9 +519,10 @@ public class MainActivity extends AppCompatActivity
     @Override
     protected void onResume() {
         super.onResume();
-
-        if (checkPermission())
-            fusedLocationProvider.requestLocationUpdates(locationRequest, locationCallback, Looper.myLooper());
+        if (Connections.checkConnection(this)) {
+            if (checkPermission())
+                fusedLocationProvider.requestLocationUpdates(locationRequest, locationCallback, Looper.myLooper());
+        }
     }
 
     private void showSnackbar(int textStringId, int length, int actionStringId, View.OnClickListener listener) {

@@ -18,7 +18,7 @@ class MapCircle {
     private Marker centerMarker;
     private Circle circle;
 
-    MapCircle(GoogleMap map, double radius, LatLng center) {
+    MapCircle(GoogleMap map, double radius, LatLng center, Marker marker) {
 
         int fillColor = Color.HSVToColor(15, new float[]{202, 58, 77});
         int strokeColor = Color.HSVToColor(20, new float[]{202, 58, 77});
