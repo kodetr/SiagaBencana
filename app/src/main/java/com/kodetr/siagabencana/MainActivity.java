@@ -187,8 +187,8 @@ public class MainActivity extends AppCompatActivity
                     marker = map.addMarker(new MarkerOptions()
                             .position(new LatLng(modelMapLocation.listMaplocation().get(i).getLatitude(),
                                     modelMapLocation.listMaplocation().get(i).getLongitude()))
-                            .title(modelMapLocation.listMaplocation().get(i).getAddress())
-//                            .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
+                            .title(modelMapLocation.listMaplocation().get(i).getTitle())
+                            .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
                             .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
 
                     double distance = SphericalUtil.computeDistanceBetween(locationnearby, marker.getPosition()); // meter
@@ -316,8 +316,8 @@ public class MainActivity extends AppCompatActivity
             marker = map.addMarker(new MarkerOptions()
                     .position(new LatLng(modelMapLocation.listMaplocation().get(i).getLatitude(),
                             modelMapLocation.listMaplocation().get(i).getLongitude()))
-                    .title(modelMapLocation.listMaplocation().get(i).getAddress())
-//                    .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
+                    .title(modelMapLocation.listMaplocation().get(i).getTitle())
+                    .snippet(modelMapLocation.listMaplocation().get(i).getAddress())
                     .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)));
         }
 
