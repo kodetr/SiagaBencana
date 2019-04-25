@@ -29,7 +29,7 @@ public class ModelMapLocation {
         ms.add(0, new ModelMapLocation("Jl. Langko 58-70", "Dasan Agung, Selaparang, Kota Mataram, Nusa Tenggara Bar. 83114", -8.579892, 116.095239));
         ms.add(1, new ModelMapLocation("Jl. Majapahit 54", "Kekalik Jaya, Sekarbela, Kota Mataram, Nusa Tenggara Bar. 83115", -8.591231, 116.094158));
         ms.add(2, new ModelMapLocation("Jl. Udayana", "Dasan Agung, Selaparang, Kota Mataram, Nusa Tenggara Bar. 83125", -8.577507, 116.102211));
-        ms.add(3, new ModelMapLocation("Jl. Bung Karno No.8b", "Mataram Tim., Kec. Mataram, Kota Mataram, Nusa Tenggara Bar. 83127", -8.590094, 116.116228));
+        ms.add(3, new ModelMapLocation("Jl. Bung Karno 6-51", "Kec. Mataram, Kota Mataram, Nusa Tenggara Bar. 83127", -8.602977, 116.113748));
         ms.add(4, new ModelMapLocation("Jl. Raya Meninting 26", "Dayan Peken, Ampenan, Kota Mataram, Nusa Tenggara Bar. 83511",-8.568420, 116.076435 ));
         // klu
         ms.add(5, new ModelMapLocation("Jl. Raya Bayan", "Bayan, Kabupaten Lombok Utara, Nusa Tenggara Bar. 83354",-8.268393, 116.426488));
