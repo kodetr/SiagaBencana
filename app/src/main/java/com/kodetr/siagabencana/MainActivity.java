@@ -70,7 +70,7 @@ public class MainActivity extends AppCompatActivity
     private static final String TAG = MainActivity.class.getSimpleName();
     private LatLng DEFAULT_LOCATION_NEARBY = new LatLng(-8.711223, 116.074205);
     private static LatLng DEFAULT_LOCATION = new LatLng(-8.560690, 116.112244);
-    private static final float DEFAULT_ZOOM = 4.5f; // 15.5f
+    private static final float DEFAULT_ZOOM = 3.5f; // 15.5f
     private static final double RADIUS_OF_EARTH_METERS = 6371009;
 
     private static final int PROXIMITY_RADIUS_METERS = 15000;
@@ -357,7 +357,7 @@ public class MainActivity extends AppCompatActivity
         destinationMarker = new ArrayList<>();
 
         for (Route route : routes) {
-            map.moveCamera(CameraUpdateFactory.newLatLngZoom(route.startLocation, 12.5f));
+            map.moveCamera(CameraUpdateFactory.newLatLngZoom(route.startLocation, 15.5f));
             ((TextView) findViewById(R.id.tvDistance)).setText(route.distance.text);
             ((TextView) findViewById(R.id.tvTime)).setText(route.duration.text);
 

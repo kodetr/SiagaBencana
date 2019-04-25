@@ -15,7 +15,7 @@ import com.google.android.gms.maps.model.MarkerOptions;
  * Created by kodetr on 01/04/19.
  */
 class MapCircle {
-    private Marker centerMarker;
+//    private Marker centerMarker;
     private Circle circle;
 
     MapCircle(GoogleMap map, double radius, LatLng center, Marker marker) {
@@ -30,9 +30,9 @@ class MapCircle {
                 .strokeColor(strokeColor)
                 .fillColor(fillColor));
 
-        centerMarker = map.addMarker(new MarkerOptions()
-                .position(center)
-                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
+//        centerMarker = map.addMarker(new MarkerOptions()
+//                .position(center)
+//                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
 
 //        float[] distance = new float[2];
 //        Location.distanceBetween(center.latitude, center.longitude,
@@ -48,7 +48,7 @@ class MapCircle {
     void changeCenter(Location location) {
         LatLng latLng = new LatLng(location.getLatitude(), location.getLongitude());
         circle.setCenter(latLng);
-        centerMarker.setPosition(latLng);
+//        centerMarker.setPosition(latLng);
     }
 }
 
