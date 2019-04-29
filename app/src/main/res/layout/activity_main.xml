@@ -26,7 +26,6 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="25dp"
                 android:layout_marginTop="5dp"
                 android:gravity="center"
                 android:orientation="horizontal"
@@ -42,6 +41,7 @@
                         android:src="@drawable/distance" />
 
                     <TextView
+                        android:fontFamily="casual"
                         android:id="@+id/tvDistance"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -63,12 +63,35 @@
 
                     <TextView
                         android:id="@+id/tvTime"
+                        android:fontFamily="casual"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="44dp"
                         android:layout_marginTop="10dp"
                         android:text="0 mins" />
+
                 </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rrMenu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp">
+
+                    <ImageView
+                        android:layout_width="35dp"
+                        android:layout_height="35dp"
+                        android:background="@drawable/sircle" />
+
+                    <TextView
+                        android:fontFamily="casual"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_centerInParent="true"
+                        android:background="@drawable/ic_siaga"
+                        android:gravity="center" />
+                </RelativeLayout>
+
             </LinearLayout>
 
             <android.support.design.widget.FloatingActionButton

@@ -43,7 +43,6 @@ public class Locationearthquake {
 
             NodeList nodeList = doc.getElementsByTagName("gempa");
 
-
             for (int i = 0; i < nodeList.getLength(); i++) {
                 Node node = nodeList.item(i);
                 Element fstElmnt = (Element) node;

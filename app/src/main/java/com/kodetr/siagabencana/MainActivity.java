@@ -21,6 +21,7 @@ import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -44,6 +45,7 @@ import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.Task;
 import com.google.android.libraries.places.compat.Place;
 import com.google.maps.android.SphericalUtil;
+import com.kodetr.siagabencana.fragments.InfoEarthquake;
 import com.kodetr.siagabencana.model.Locationearthquake;
 import com.kodetr.siagabencana.model.ModelMapLocation;
 import com.kodetr.siagabencana.model.ShortLocation;
@@ -157,9 +159,6 @@ public class MainActivity extends AppCompatActivity
 
         locationgps = new Location("Point A");
 
-//        setupAutoCompleteFragment();
-
-
     }
 
 
@@ -233,8 +232,6 @@ public class MainActivity extends AppCompatActivity
 
         FloatingActionButton fbmenu = findViewById(R.id.fbgps);
         fbmenu.setOnClickListener(view -> {
-//            InfoEarthquake bottomSheetFragment = new InfoEarthquake();
-//            bottomSheetFragment.show(getSupportFragmentManager(), bottomSheetFragment.getTag());
 
             getDeviceLocation(true);
             // Determine whether a Geocoder is available.
@@ -272,6 +269,15 @@ public class MainActivity extends AppCompatActivity
 
         MapFragment mapFragment = (MapFragment) getFragmentManager().findFragmentById(R.id.map);
         mapFragment.getMapAsync(this);
+
+
+//        action menu
+        RelativeLayout rrMenu = findViewById(R.id.rrMenu);
+        rrMenu.setOnClickListener(view -> {
+            InfoEarthquake bottomSheetFragment = new InfoEarthquake();
+            bottomSheetFragment.show(getSupportFragmentManager(), bottomSheetFragment.getTag());
+
+        });
     }
 
     /**
@@ -309,6 +315,7 @@ public class MainActivity extends AppCompatActivity
 
         map.getUiSettings().setMapToolbarEnabled(false);
         map.getUiSettings().setMyLocationButtonEnabled(false);
+        map.getUiSettings().setCompassEnabled(false);
 
         for (int i = 0; i < modelMapLocation.listMaplocation().size(); i++) {
             // TODO : location

@@ -8,7 +8,10 @@ import android.support.design.widget.BottomSheetDialogFragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.kodetr.siagabencana.R;
 import com.kodetr.siagabencana.model.Locationearthquake;
@@ -32,20 +35,11 @@ public class InfoEarthquake extends BottomSheetDialogFragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_infoearhquake, container);
+        RelativeLayout rlprabencana = view.findViewById(R.id.rlprabencana);
+        rlprabencana.setOnClickListener(view1 -> {
+            Toast.makeText(getContext(), "Test", Toast.LENGTH_SHORT).show();
+        });
 
-        Locationearthquake ml = new Locationearthquake();
-
-        String[] tgl = ml.getTanggal().split("-");
-        ((TextView) view.findViewById(R.id.tvTanggal)).setText(tgl[0] + " " + tgl[1] + " " + tgl[2]);
-        ((TextView) view.findViewById(R.id.tvJam)).setText(ml.getJam());
-
-        String[] magnitudo = ml.getMagnitude().split(" ");
-        ((TextView) view.findViewById(R.id.tvMagnitudo)).setText(magnitudo[0]);
-
-        ((TextView) view.findViewById(R.id.tvKedalaman)).setText(ml.getKedalaman());
-        ((TextView) view.findViewById(R.id.tvLintangBujur)).setText(ml.getLintang() + " " + ml.getBujur());
-        ((TextView) view.findViewById(R.id.tvWilayah1)).setText(ml.getWilayah1());
-        ((TextView) view.findViewById(R.id.tvPotensi)).setText(ml.getPotensi());
 
         return view;
     }

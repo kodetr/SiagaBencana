@@ -35,6 +35,7 @@
                     android:src="@drawable/ic_waktu" />
 
                 <TextView
+                    android:fontFamily="casual"
                     android:id="@+id/tvTanggal"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -43,6 +44,7 @@
                     android:textSize="12dp" />
 
                 <TextView
+                    android:fontFamily="casual"
                     android:id="@+id/tvJam"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -70,6 +72,7 @@
                     android:src="@drawable/gempabumi" />
 
                 <TextView
+                    android:fontFamily="casual"
                     android:id="@+id/tvMagnitudo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -78,6 +81,7 @@
                     android:textSize="12dp" />
 
                 <TextView
+                    android:fontFamily="casual"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -105,6 +109,7 @@
                     android:src="@drawable/ic_kedalaman" />
 
                 <TextView
+                    android:fontFamily="casual"
                     android:id="@+id/tvKedalaman"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -113,6 +118,7 @@
                     android:textSize="12dp" />
 
                 <TextView
+                    android:fontFamily="casual"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -142,6 +148,7 @@
                 android:padding="8dp">
 
                 <TextView
+                    android:fontFamily="casual"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Lokasi Gempa"
@@ -160,6 +167,7 @@
                         android:src="@drawable/ic_my_location" />
 
                     <TextView
+                        android:fontFamily="casual"
                         android:id="@+id/tvLintangBujur"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -181,6 +189,7 @@
                         android:src="@drawable/ic_location" />
 
                     <TextView
+                        android:fontFamily="casual"
                         android:id="@+id/tvWilayah1"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -211,6 +220,7 @@
                     android:src="@drawable/ic_warning" />
 
                 <TextView
+                    android:fontFamily="casual"
                     android:id="@+id/tvPotensi"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
