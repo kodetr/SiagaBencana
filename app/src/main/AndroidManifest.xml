@@ -37,6 +37,9 @@
             android:name=".service.FetchAddressIntentService"
             android:exported="false" />
 
+        <activity
+            android:name=".InformationActivity"
+            android:theme="@style/AppTheme" />
     </application>
 
 </manifest>

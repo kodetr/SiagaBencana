@@ -202,13 +202,7 @@ public class MainActivity extends AppCompatActivity
                 String origin = String.valueOf(locationgps.getLatitude()) + "," + locationgps.getLongitude();
                 Collections.sort(listAllLocation, (c1, c2) -> Double.compare(c1.getDirection(), c2.getDirection()));
 
-//                System.out.println("TTTTT " + locationgps.getLatitude() + "," + locationgps.getLongitude());
                 new DirectionFinder(MainActivity.this, origin, listAllLocation.get(0).getLatlng()).execute();
-//
-//                for (int i = 0; i < listAllLocation.size(); i++) {
-//                    System.out.println("HHHHHHH " + listAllLocation.get(i).getDirection() + "- (" + listAllLocation.get(i).getLatlng() + ")");
-//                }
-//                System.out.println("JJJJJJ " + listAllLocation.get(0).getDirection() + "-" + listAllLocation.get(0).getLatlng());
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -256,8 +250,6 @@ public class MainActivity extends AppCompatActivity
                         gpsFirstOn = false;
                         getDeviceLocation(true);
                     }
-
-//                    calculateDistance();
                 }
             }
         };
@@ -276,29 +268,10 @@ public class MainActivity extends AppCompatActivity
         rrMenu.setOnClickListener(view -> {
             InfoEarthquake bottomSheetFragment = new InfoEarthquake();
             bottomSheetFragment.show(getSupportFragmentManager(), bottomSheetFragment.getTag());
-
         });
     }
 
-    /**
-     * Sets up the autocomplete fragment to show place details when a place is selected.
-     */
-//    private void setupAutoCompleteFragment() {
-//        PlaceAutocompleteFragment autocompleteFragment = (PlaceAutocompleteFragment)
-//                getFragmentManager().findFragmentById(R.id.place_autocomplete_fragment);
-//
-//        autocompleteFragment.setOnPlaceSelectedListener(new PlaceSelectionListener() {
-//            @Override
-//            public void onPlaceSelected(Place place) {
-//                place_origin = place;
-//            }
-//
-//            @Override
-//            public void onError(Status status) {
-//                Log.e("Error", status.getStatusMessage());
-//            }
-//        });
-//    }
+
     @Override
     public void onMapReady(GoogleMap gMap) {
         map = gMap;
@@ -412,98 +385,24 @@ public class MainActivity extends AppCompatActivity
 
     @Override
     public void onMapClick(final LatLng point) {
-        // Any showing info window closes when the map is clicked.
-        // Clear the currently selected marker.
         selectedMarker = null;
     }
 
     @Override
     public boolean onMarkerClick(Marker marker) {
-        // The user has re-tapped on the marker which was already showing an info window.
         if (marker.equals(selectedMarker)) {
-
-            // The showing info window has already been closed,
-            // that's the first thing to happen when any marker is clicked.
-            // Return true to indicate user has consumed the event and the default behavior
-            // is not expected to occur (which is for the camera to move such that the
-            // marker is centered and for the marker's info window to open, if it has one).
             selectedMarker = null;
             return true;
         }
 
         selectedMarker = marker;
-
-        // Return false to indicate that user has not consumed the event
-        // and that it is expected for the default behavior to occur.
         return false;
     }
 
-//    private void calculateDistance() {
-//        double latiAngle = locationgps.getLatitude() - DEFAULT_LOCATION.latitude;
-//        double longiAngle = locationgps.getLongitude() - DEFAULT_LOCATION.longitude;
-//
-//        double latiMeter = Math.toRadians(latiAngle * Math.cos(Math.toRadians(DEFAULT_LOCATION.latitude))) *
-//                RADIUS_OF_EARTH_METERS;
-//        double longiMeter = Math.toRadians(longiAngle * Math.cos(Math.toRadians(DEFAULT_LOCATION.latitude))) *
-//                RADIUS_OF_EARTH_METERS;
-//
-//        double markerDistance = latiMeter * latiMeter + longiMeter * longiMeter;
-////        int circleDistance = (PROXIMITY_RADIUS_METERS + 100) * (PROXIMITY_RADIUS_METERS + 100);
-//        int circleDistance = PROXIMITY_RADIUS_METERS;
-//
-//        if (markerDistance <= circleDistance)
-//            showNotification();
-//    }
-
-//    private void showNotification() {
-//        Intent intent = new Intent(this, MainActivity.class);
-//        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent, 0);
-//
-//        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "channelId");
-//
-//        builder.setVibrate(new long[]{0, 100, 50, 100});
-//
-//        builder.setSound(Settings.System.DEFAULT_NOTIFICATION_URI);
-//
-//        // Set the intent that will fire when the user taps the notification.
-//        builder.setContentIntent(pendingIntent);
-//
-//        // Set the notification to auto-cancel. This means that the notification will disappear
-//        // after the user taps it, rather than remaining until it's explicitly dismissed.
-//        builder.setAutoCancel(true);
-//
-//        // Set the icon that will appear in the notification bar.
-//        // This icon also appears in the lower right hand corner of the notification itself.
-////        builder.setSmallIcon(R.drawable.ic_notifications_active);
-//
-//        // Set the large icon, which appears on the left of the notification.
-//        builder.setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.ic_notifications_active));
-//
-//        // Set the text of the notification.
-//        builder.setContentTitle("Wow, you're nearby!");
-//        builder.setContentText("Go Fun The World");
-//        builder.setSubText("Tap to know more about it");
-//
-//        // Send the notification. This will immediately display the notification icon in the notification bar.
-//        NotificationManager notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-//        if (notificationManager != null)
-//            notificationManager.notify(1, builder.build());
-//    }
-
-    // Creates an intent, adds location data to it as an extra, and starts the intent service for fetching an address.
     private void showAddress() {
-        // Create an intent for passing to the intent service responsible for fetching the address.
         Intent intent = new Intent(this, FetchAddressIntentService.class);
-
-        // Pass the result receiver as an extra to the service.
         intent.putExtra(Constants.RECEIVER, resultReceiver);
-
-        // Pass the location data as an extra to the service.
         intent.putExtra(Constants.LOCATION_DATA_EXTRA, locationgps);
-
-        /* Start the service. If the service isn't already running, it is instantiated and started
-        (creating a process for it if needed); if it is running then it remains running.
-        The service kills itself automatically once all intents are processed. */
         startService(intent);
     }
 
@@ -549,20 +448,17 @@ public class MainActivity extends AppCompatActivity
             else // grantResults.length > 0
                 if (grantResults[0] == PackageManager.PERMISSION_GRANTED)
                     getDeviceLocation(false);
-                else // grantResults[0] != PackageManager.PERMISSION_GRANTED
-                    // Provide an additional rationale to the user.
+                else
                     showSnackbar(R.string.permission_rationale, Snackbar.LENGTH_INDEFINITE, android.R.string.ok,
                             view -> requestPermission());
         }
     }
 
-    // Request location permission, to get the location of the device.
     private void requestPermission() {
         ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, LOCATION_PERMISSION_REQUEST_CODE);
 
     }
 
-    // Check whether the location permission has been granted or not
     private boolean checkPermission() {
         return ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
     }
@@ -575,22 +471,15 @@ public class MainActivity extends AppCompatActivity
                 Manifest.permission.ACCESS_FINE_LOCATION)
                 != PackageManager.PERMISSION_GRANTED) {
 
-            // Asking user if explanation is needed
             if (ActivityCompat.shouldShowRequestPermissionRationale(this,
                     Manifest.permission.ACCESS_FINE_LOCATION)) {
 
-                // Show an explanation to the user *asynchronously* -- don't block
-                // this thread waiting for the user's response! After the user
-                // sees the explanation, try again to request the permission.
-
-                //Prompt the user once explanation has been shown
                 ActivityCompat.requestPermissions(this,
                         new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
                         MY_PERMISSIONS_REQUEST_LOCATION);
 
 
             } else {
-                // No explanation needed, we can request the permission.
                 ActivityCompat.requestPermissions(this,
                         new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
                         MY_PERMISSIONS_REQUEST_LOCATION);
@@ -600,28 +489,4 @@ public class MainActivity extends AppCompatActivity
             return true;
         }
     }
-
 }
-
-
-// TODO : location nearby
-
-//    private String getUrl(double latitude, double longitude, String nearbyPlace) {
-//        StringBuilder googlePlacesUrl = new StringBuilder(Constants.NEARBY_URL_API);
-//        googlePlacesUrl.append("location=" + latitude + "," + longitude);
-//        googlePlacesUrl.append("&radius=" + PROXIMITY_RADIUS_METERS);
-//        googlePlacesUrl.append("&type=" + nearbyPlace);
-//        googlePlacesUrl.append("&sensor=true");
-//        googlePlacesUrl.append("&key=" + getString(R.string.google_maps_key));
-//        Log.d("getUrl", googlePlacesUrl.toString());
-//        return (googlePlacesUrl.toString());
-//    }
-
-
-//                String url = getUrl(locationgps.getLatitude(), locationgps.getLongitude(), "Jl");
-//                Object[] DataTransfer = new Object[2];
-//                DataTransfer[0] = map;
-//                DataTransfer[1] = url;
-//                Log.d("onClick", url);
-//                GetNearbyPlacesData getNearbyPlacesData = new GetNearbyPlacesData();
-//                getNearbyPlacesData.execute(DataTransfer);

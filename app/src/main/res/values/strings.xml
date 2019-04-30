@@ -18,4 +18,29 @@
     <string name="no_location_data_provided">Tidak ada data lokasi yang disediakan</string>
     <string name="service_not_available">Maaf, layanan tidak tersedia</string>
     <string name="invalid_lat_long_used">Lintang atau bujur tidak valid yang digunakan</string>
+
+
+    <string name="content_1A">Menyiapkan rencana untuk penyelamatan diri apabila gempa bumi terjadi.</string>
+    <string name="content_2A">Melakukan latihan yang dapat bermanfaat dalam menghadapi reruntuhan saat gempa bumi, seperti merunduk, perlindungan terhadap kepala, berpegangan ataupun dengan bersembunyi di bawah meja.</string>
+    <string name="content_3A">Menyiapkan alat pemadam kebakaran, alat keselamatan standar, dan persediaan obat-obatan.</string>
+    <string name="content_4A">Membangun konstruksi rumah yang tahan terhadap guncangan gempa bumi dengan fondasi yang kuat. Selain itu, Anda bisa merenovasi bagian bangunan yang sudah rentan.</string>
+    <string name="content_5A">Memperhatikan daerah rawan gempa bumi dan aturan seputar penggunaan lahan yang dikeluarkan oleh pemerintah.</string>
+
+    <string name="content_1B">Jika Anda didalam banggunan, seperti rumah, sekolah ataupun bangunan bertingkat, guncangan akan terasa beberapa saat. Selama jangka waktu itu, upayakan keselamatan diri Anda dengan cara berlindung di bawah meja untuk menghindari dari benda-benda yang mungkin jatuh dan jendela kaca. Lindungi kepala dengan bantal atau helm, atau berdirilah di bawah pintu. Bila sudah terasa aman, segera lari keluar rumah.</string>
+    <string name="content_2B">Jika sedang memasak, segera matikan kompor serta mencabut dan mematikan semua peralatan yang menggunakan listrik untuk mencegah terjadinya kebakaran.</string>
+    <string name="content_3B">Bila keluar rumah, perhatikan kemungkinan pecahan kaca, genteng, atau material lain. Tetap lindungi kepala dan segera menuju ke lapangan terbuka, jangan berdiri dekat tiang, pohon, atau sumber listrik atau gedung yang mungkin roboh.</string>
+    <string name="content_4B">Jika Anda didalam bangunan bertingkat jangan gunakan lift apabila sudah terasa guncangan. Gunakan tangga darurat untuk evakuasi keluar bangunan. Apabila sudah di dalam elevator, tekan semua tombol atau gunakan interphone untuk panggilan kepada pengelola bangunan.</string>
+    <string name="content_5B">Kenali bagian bangunan yang memiliki struktur kuat, seperti pada sudut bangunan.</string>
+    <string name="content_6B">Apabila Anda berada di dalam bangunan yang memiliki petugas keamanan, ikuti instruksi evakuasi</string>
+    <string name="content_7B">Saat terjadi gempa bumi besar, Saat Anda di dalam mobil Anda akan kehilangan kontrol terhadap mobil.</string>
+    <string name="content_8B">Saat Anda di dalam mobil jauhi persimpangan, pinggirkan mobil Anda di kiri bahu jalan dan berhentilah.</string>
+    <string name="content_9B">Saat Anda di dalam mobil ikuti instruksi dari petugas berwenang dengan memerhatikan lingkungan sekitar atau melalui alat komunikasi lainnya seperti radio atau gawai.</string>
+
+    <string name="content_1C">Tetap waspada terhadap gempa bumi susulan.</string>
+    <string name="content_2C">Ketika berada di dalam bangunan, evakuasi diri Anda setelah gempa bumi berhenti. Perhatikan reruntuhan maupun benda-benda yang membahayakan pada saat evakuasi.</string>
+    <string name="content_3C">Jika berada di dalam rumah, tetap berada di bawah meja yang kuat.</string>
+    <string name="content_4C">Periksa keberadaan api dan potensi terjadinya bencana kebakaran.</string>
+    <string name="content_5C">Berdirilah di tempat terbuka jauh dari gedung dan instalasi listrik dan air. Apabila di luar bangunan dengan tebing di sekeliling, hindari daerah yang rawan longsor.</string>
+    <string name="content_6C">Jika di dalam mobil, berhentilah tetapi tetap berada di dalam mobil. Hindari berhenti di bawah atau di atas jembatan atau rambu-rambu lalu lintas.</string>
+
 </resources>
