@@ -41,18 +41,18 @@ public class InformationActivity extends AppCompatActivity implements FlingCardL
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_information);
 
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
         flingContainer = findViewById(R.id.frame);
 
         al = new ArrayList<>();
         if (getIntent().getIntExtra("id", 0) == 1) {
+            getSupportActionBar().setSubtitle("Prabencana");
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/prabencana.png?alt=media", getString(R.string.content_1A)));
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/prabencana.png?alt=media", getString(R.string.content_2A)));
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/prabencana.png?alt=media", getString(R.string.content_3A)));
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/prabencana.png?alt=media", getString(R.string.content_4A)));
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/prabencana.png?alt=media", getString(R.string.content_5A)));
         } else if (getIntent().getIntExtra("id", 0) == 2) {
+            getSupportActionBar().setSubtitle("Saat Bencana");
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/saatbencana.png?alt=media", getString(R.string.content_1B)));
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/saatbencana.png?alt=media", getString(R.string.content_2B)));
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/saatbencana.png?alt=media", getString(R.string.content_3B)));
@@ -65,6 +65,7 @@ public class InformationActivity extends AppCompatActivity implements FlingCardL
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/saatbencana_mobil2.png?alt=media", getString(R.string.content_8B)));
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/saatbencana_mobil2.png?alt=media", getString(R.string.content_9B)));
         } else {
+            getSupportActionBar().setSubtitle("Pasca Bencanan");
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/prabencana.png?alt=media", getString(R.string.content_1C)));
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/prabencana.png?alt=media", getString(R.string.content_2C)));
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/prabencana.png?alt=media", getString(R.string.content_3C)));
@@ -72,6 +73,9 @@ public class InformationActivity extends AppCompatActivity implements FlingCardL
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/prabencana.png?alt=media", getString(R.string.content_5C)));
             al.add(new Data("https://firebasestorage.googleapis.com/v0/b/siaga-bencana-6232c.appspot.com/o/prabencana.png?alt=media", getString(R.string.content_6C)));
         }
+
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
 
         myAppAdapter = new MyAppAdapter(al, InformationActivity.this);
         flingContainer.setAdapter(myAppAdapter);
