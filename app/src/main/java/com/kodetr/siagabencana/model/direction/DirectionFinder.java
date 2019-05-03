@@ -26,7 +26,7 @@ import java.util.List;
  * Created by kodetr on 01/04/19.
  */
 public class DirectionFinder {
-    private static final String GOOGLE_API_KEY = "AIzaSyDuYJ8cGO58yDlONgIRnRylxdYDz23rDwo";
+    private static final String GOOGLE_API_KEY = "AIzaSyBXKgkRjUhgDzN-PKoVygFcbjr1NYiovE4";
     private DirectionFinderListener listener;
     private String origin;
     private String destination;
