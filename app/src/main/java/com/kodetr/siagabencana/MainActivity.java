@@ -73,7 +73,7 @@ public class MainActivity extends AppCompatActivity
     private LatLng DEFAULT_LOCATION_NEARBY = new LatLng(-8.711223, 116.074205);
     private static LatLng DEFAULT_LOCATION = new LatLng(-8.560690, 116.112244);
     private static final float DEFAULT_ZOOM = 3.5f; // 15.5f
-    private static final double RADIUS_OF_EARTH_METERS = 6371009;
+//    private static final double RADIUS_OF_EARTH_METERS = 6371009;
 
     private static final int PROXIMITY_RADIUS_METERS = 15000;
 
@@ -114,7 +114,7 @@ public class MainActivity extends AppCompatActivity
 
     private Marker marker;
 
-    private Place place_origin;
+//    private Place place_origin;
     private List<Marker> originMarkers = new ArrayList<>();
     private List<Marker> destinationMarker = new ArrayList<>();
     private List<Polyline> polyLinePaths = new ArrayList<>();
